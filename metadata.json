@@ -1,0 +1,6 @@
+{
+  "name": "Fire Counsel",
+  "description": "Cross-institution academic study workspace, live examination centre, and global scholar community with a standalone Admin Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

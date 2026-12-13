@@ -1,0 +1,760 @@
+FIRE COUNSEL COMMUNITY
+COMPLETE SOCIAL NETWORK PRODUCT SPECIFICATION AND AI CODING PROMPT
+Version: 1.0
+Purpose: Build a cross-institution academic and professional social network inside the existing Fire Counsel application.
+
+============================================================
+PART A — PRODUCT VISION
+============================================================
+
+Build Fire Counsel Community as a full social networking platform combining useful interaction patterns from LinkedIn and Facebook, while maintaining a distinct Fire Counsel identity.
+
+It must not be a law-students-only network. Any registered person from any university, polytechnic, college, school or professional background may join, discover people, publish content and participate according to their privacy settings.
+
+The platform should support:
+- Professional identity, career interests, achievements and publications (LinkedIn-inspired).
+- Friends, social feed, groups, reactions, comments, media sharing and personal updates (Facebook-inspired).
+- Academic articles, legal discussions, study communities, events and cross-university discovery (Fire Counsel-specific).
+
+Do not copy either platform's branding, exact layouts, logos or proprietary visual identity.
+
+The Community must be an integrated module in Fire Counsel, sharing the existing account/authentication system. It must not become a second unrelated application or break existing learning, examination, reading or administration features.
+
+============================================================
+PART B — VISUAL IDENTITY AND DESIGN SYSTEM
+============================================================
+
+Use the supplied Fire Counsel logo and existing black/orange brand direction where available.
+
+Visual direction:
+- Premium, restrained, professional and modern.
+- Near-black primary surfaces, charcoal secondary surfaces and subtle grey borders.
+- Restrained Fire Counsel orange for primary actions and selected states; do not flood screens with orange.
+- White primary text and muted grey secondary text.
+- Clear hierarchy, generous spacing, readable typography and consistent alignment.
+- Use professional outline icons (for example Lucide icons); avoid decorative emoji icons.
+- Use real-looking, diverse human profile photography in mockups, not cartoon avatars.
+- Mobile-first design with polished desktop layouts later.
+- Do not cram all functions into one screen.
+- Use separate screens, tabs, drawers, sheets and focused workflows.
+- Provide loading, empty, error, offline and success states.
+- Meet accessible contrast, touch-target and keyboard-navigation expectations.
+
+The reference image is a visual direction only. Produce an original Fire Counsel interface.
+
+============================================================
+PART C — MOBILE INFORMATION ARCHITECTURE
+============================================================
+
+Primary mobile navigation:
+1. Home
+2. Explore
+3. Create
+4. Messages
+5. Profile
+
+Notifications should be accessible from a visible top-bar icon with an unread count. Groups and other destinations should be accessible from Explore, profile, or a clearly structured More/Community area. Do not overload the bottom navigation.
+
+Mobile top bar:
+- Fire Counsel Community wordmark or compact logo.
+- Search entry point.
+- Notifications icon.
+- Optional quick-create action where appropriate.
+
+Create dedicated mobile screens for:
+1. Home feed.
+2. Explore/discovery.
+3. Create post.
+4. Long-form article editor.
+5. User profile.
+6. Edit profile.
+7. Friends and friend requests.
+8. Followers and following.
+9. Search results.
+10. Private message inbox.
+11. One-to-one conversation.
+12. Group conversation.
+13. Notifications.
+14. Groups/community directory.
+15. Group detail and discussion.
+16. Article detail/reading view.
+17. Poll detail and results.
+18. Events directory and event detail.
+19. Saved posts/bookmarks.
+20. Media gallery.
+21. Account privacy and security settings.
+22. Report/block workflow.
+23. User content management.
+24. Moderator report queue and moderation detail.
+
+Generate visual designs in manageable batches. Each screen must be legible and purpose-specific. Use consistent status bars, safe areas, navigation and spacing.
+
+============================================================
+PART D — HOME FEED
+============================================================
+
+Build a personalized feed with clear content cards.
+
+Feed tabs:
+- For You
+- Following
+- Friends
+- Latest
+- Academic
+- Articles
+- Questions
+
+Post types:
+- Short text update.
+- Long-form article.
+- Legal analysis.
+- Academic question.
+- Question-and-answer discussion.
+- Image post.
+- Multi-image gallery.
+- Video post or supported video embed.
+- Document/resource post.
+- Poll.
+- Event announcement.
+- Achievement or professional update.
+- Study update.
+
+Each post card should support:
+- Author profile photo and name.
+- Username where useful.
+- Institution/organisation if supplied.
+- Verified indicator only when genuinely verified.
+- Timestamp.
+- Audience/visibility indicator.
+- Post text with sensible truncation and expand.
+- Media preview(s).
+- Like/reaction action and count.
+- Comment action and count.
+- Repost/share action and count.
+- Save/bookmark action.
+- More menu: edit own post, delete own post, copy link, report, hide, block as applicable.
+
+Interactions:
+- Like/unlike.
+- Optional reaction set.
+- Comment and threaded replies.
+- Mention users.
+- Repost with or without commentary.
+- Share internally and copy a shareable link.
+- Bookmark/save.
+- Report content.
+- Hide post.
+- Follow author.
+
+Use cursor pagination or another efficient pagination method. Never load the entire feed at once. Support pull-to-refresh where appropriate and preserve scroll position sensibly.
+
+Feed ranking must be explainable enough to avoid arbitrary or manipulative behavior. Offer Latest as a chronological option. Do not use private messages or private group content to personalize public discovery.
+
+============================================================
+PART E — CREATE AND PUBLISH
+============================================================
+
+Provide a dedicated composer, not a tiny text box trying to handle every content type.
+
+Composer options:
+- Quick update.
+- Article.
+- Question.
+- Discussion.
+- Photo/gallery.
+- Video.
+- Document/resource.
+- Poll.
+- Event.
+
+Text editor:
+- Title where appropriate.
+- Rich text: headings, bold, italic, lists, links and quotations.
+- Preview.
+- Draft saving.
+- Edit before publishing.
+- Attachment management.
+- Accessible formatting controls.
+- Autosave with clear saved/unsaved state.
+
+Media:
+- Image selection, preview, reorder and removal.
+- Multiple image gallery.
+- Video upload or supported external video embed.
+- Document upload with filename, type and size display.
+- Link preview with safe URL handling.
+- Upload progress, retry and failure state.
+
+Audience:
+- Public.
+- Followers.
+- Friends.
+- Specific group.
+- Private/draft where appropriate.
+
+Long-form article editor:
+- Title.
+- Optional subtitle.
+- Cover image.
+- Article body.
+- Author attribution.
+- Topic/category.
+- Optional institution/affiliation.
+- References/citations field.
+- Draft/publish controls.
+- Reading view with readable typography.
+- Edit/update history or updated date.
+
+Never publish a draft without the user's explicit action.
+
+============================================================
+PART F — USER IDENTITY AND PROFILE
+============================================================
+
+Every account should have a public or privacy-controlled profile.
+
+Profile fields:
+- Display name.
+- Unique username.
+- Profile image.
+- Cover image.
+- Bio.
+- Country/region (optional).
+- Institution/organisation (optional).
+- Institution type.
+- Faculty/department/programme (optional).
+- Academic level/year (optional).
+- Professional role (optional).
+- Skills/interests.
+- Website or portfolio link (optional).
+- Career interests (optional).
+
+Do not force every user to be a law student or university student.
+
+Profile sections:
+- Posts.
+- Articles/publications.
+- About.
+- Media.
+- Achievements.
+- Interests.
+- Communities (subject to privacy).
+
+Profile actions:
+- Follow/unfollow.
+- Add friend/cancel request.
+- Accept/reject request when viewing own requests.
+- Message, subject to privacy and blocking rules.
+- Share profile.
+- Report/block.
+
+Show counts for posts, followers, following and friends where appropriate. Let users choose profile visibility and control what non-connections can see.
+
+Institution and identity verification must be honest and optional. A self-declared institution must not receive a verified badge. Build a later verification workflow rather than pretending all affiliations are verified.
+
+============================================================
+PART G — CROSS-INSTITUTION DISCOVERY
+============================================================
+
+This is a core requirement.
+
+Users must be discoverable across institutions and countries, subject to their privacy settings.
+
+Support:
+- Nigerian universities.
+- International universities.
+- Polytechnics.
+- Colleges.
+- Other educational institutions.
+- Independent learners.
+- Researchers and professionals.
+
+Institution directory:
+- Searchable institution records.
+- Country and institution type.
+- Institution name and optional website.
+- Allow users to suggest an institution not listed.
+- Admin review for duplicate or misleading institution entries.
+
+Discovery filters:
+- Country.
+- Institution.
+- Institution type.
+- Faculty/department.
+- Programme.
+- Academic interests.
+- Professional interests.
+- Skills.
+
+Do not restrict connection or messaging solely because two users attend different schools. Users can choose to filter discovery by school, country or interests.
+
+Provide suggested people based on user-selected interests, mutual connections, shared groups and optionally shared institutions. Do not expose private data to generate suggestions.
+
+============================================================
+PART H — FRIENDS AND FOLLOWING
+============================================================
+
+Support two distinct relationship models.
+
+Friends:
+- Send request.
+- Accept.
+- Reject.
+- Cancel pending request.
+- Remove friend.
+- View received requests.
+- View sent requests.
+- Mutual friends.
+
+Following:
+- Follow without requiring friendship.
+- Unfollow.
+- View followers.
+- View following.
+
+Enforce relationship state on the server. Prevent duplicate requests, duplicate friendships, self-friending and conflicting states. Blocking must override ordinary connection and messaging permissions.
+
+============================================================
+PART I — EXPLORE, SEARCH AND DISCOVERY
+============================================================
+
+Explore should include:
+- Trending public posts.
+- Recommended articles.
+- Popular discussions.
+- Unanswered questions.
+- Suggested people.
+- Suggested friends.
+- Public groups.
+- Events.
+- Topics and hashtags.
+- Cross-institution content.
+
+Search across:
+- People and usernames.
+- Public posts.
+- Public articles.
+- Hashtags/topics.
+- Public groups.
+- Institutions.
+- Public events.
+
+Use filters, pagination, loading states and empty states. Never expose private profiles, private posts, restricted group content or private messages through public search.
+
+============================================================
+PART J — PRIVATE MESSAGING
+============================================================
+
+Implement private messaging with:
+- One-to-one conversations.
+- Group conversations.
+- Text messages.
+- Image and document attachments.
+- Supported video sharing.
+- Reply to a message.
+- Message reactions.
+- Edit/delete own messages within policy.
+- Sent/delivered/read states where supported.
+- Typing indicator where supported.
+- Online status only with user control.
+- Unread count.
+- Conversation search.
+- Mute conversation.
+- Block/report.
+- Message timestamps.
+
+Security:
+- Only conversation members can access conversation content.
+- Enforce authorization on every server request.
+- Do not rely on hiding UI controls.
+- Do not expose message content in logs, analytics, public search or feed ranking.
+- Set attachment access controls and expiry/retention rules where appropriate.
+
+Real-time messaging may use a compatible managed realtime service or a suitable WebSocket architecture. Select only after inspecting current hosting constraints. Do not assume Cloudflare Workers provide a permanently running traditional server.
+
+============================================================
+PART K — COMMENTS, REACTIONS AND SHARING
+============================================================
+
+Implement:
+- Comments.
+- Replies with bounded nesting.
+- Reactions.
+- Mentions.
+- Edit/delete own comments.
+- Report comments.
+- Share/repost.
+- Copy link.
+- Bookmark.
+- Save to private collections (optional later).
+
+Notify users about relevant interactions according to notification settings. Avoid notification spam by grouping repeated activity.
+
+============================================================
+PART L — GROUPS AND COMMUNITIES
+============================================================
+
+Users can create public or private groups.
+
+Examples:
+- Nigerian Students Network.
+- UNN Law Students.
+- Inter-University Legal Research.
+- Contract Law Discussion.
+- Technology and Innovation.
+- Academic Writing.
+- General Students Community.
+
+Features:
+- Group name, image, cover and description.
+- Public/private visibility.
+- Discoverable or invite-only option.
+- Join/request to join.
+- Invite members.
+- Admins and moderators.
+- Group rules.
+- Group feed.
+- Discussions.
+- Resource sharing.
+- Events.
+- Member list with privacy controls.
+- Report group/content.
+- Remove member or content with audit trail.
+
+Support communities spanning multiple institutions.
+
+============================================================
+PART M — NOTIFICATIONS
+============================================================
+
+Notification events:
+- Follow.
+- Friend request and acceptance.
+- Post reaction.
+- Comment/reply.
+- Mention.
+- Repost.
+- New message.
+- Group invitation.
+- Join request decision.
+- Event update.
+- Moderation or account notice.
+
+Features:
+- Read/unread.
+- Mark one read.
+- Mark all read.
+- Group similar activity.
+- Preferences by notification type.
+- Real-time delivery where supported.
+- Unread badge.
+
+============================================================
+PART N — EVENTS AND PROFESSIONAL FEATURES
+============================================================
+
+Events:
+- Create event.
+- Title, description, date/time and timezone.
+- Online/physical/hybrid format.
+- Venue or meeting link, with safe handling.
+- Host/organiser.
+- Registration or interested/attending response.
+- Event updates and cancellation.
+- Visibility controls.
+
+Professional identity:
+- Skills.
+- Career interests.
+- Achievements.
+- Publications.
+- Portfolio links.
+- Volunteer or project experience (optional).
+- Professional biography.
+
+Academic identity:
+- Research interests.
+- Published articles.
+- Academic contributions.
+- Study communities.
+- Institution and programme, if supplied.
+
+These features should help users build a meaningful academic and professional presence without forcing a CV-style profile on everyone.
+
+============================================================
+PART O — CONTENT MANAGEMENT
+============================================================
+
+Users can:
+- Create, edit and delete own posts.
+- Create and edit articles.
+- Save drafts.
+- Archive and restore content.
+- Manage attachments.
+- Change visibility.
+- Review their own activity.
+- Manage bookmarks.
+- Download/export their own data where supported.
+- Request account deletion.
+
+Use soft deletion where appropriate, with a documented retention policy. Do not promise recovery after permanent deletion.
+
+============================================================
+PART P — MODERATION, TRUST AND SAFETY
+============================================================
+
+Provide:
+- Report post/user/comment/group/message.
+- Block user.
+- Mute user or conversation.
+- Hide post.
+- Spam detection/rate limits.
+- Moderator queue.
+- Report status and resolution.
+- Content removal and restoration.
+- Temporary restriction/suspension.
+- Appeals or review workflow where practical.
+- Moderator roles and audit logs.
+
+Do not allow ordinary users to access moderation endpoints. Do not let a user grant themselves admin or verified status.
+
+============================================================
+PART Q — SECURITY AND PRIVACY
+============================================================
+
+Requirements:
+- Reuse existing Fire Counsel authentication.
+- Verify identity/session server-side.
+- Server-side authorization for every protected operation.
+- Database constraints and indexes.
+- Input validation and output encoding.
+- XSS prevention.
+- CSRF protection where relevant to the authentication method.
+- Rate limiting and abuse controls.
+- Upload MIME/type/size validation.
+- Safe media processing.
+- Secure storage access.
+- Private profile and post rules.
+- Message participant authorization.
+- Blocking rules.
+- Secrets only in secure environment configuration.
+- No secrets in frontend bundles or repository.
+- Audit important administrative actions.
+- Account privacy and data controls.
+
+Use parameterized database queries. Never trust client-supplied role, owner ID, verification status or permissions.
+
+============================================================
+PART R — PERFORMANCE AND LOW-COST HOSTING
+============================================================
+
+Design for low-cost/free-tier constraints:
+- Cursor pagination.
+- Database indexes.
+- Lazy loading.
+- Image thumbnails and responsive image sizes.
+- Upload size limits.
+- Avoid unnecessary background jobs.
+- Cache public content carefully.
+- Do not cache private content across users.
+- Avoid N+1 queries.
+- Use optimistic UI only with rollback on errors.
+- Rate-limit expensive actions.
+- Monitor storage and bandwidth.
+- Make video limits conservative.
+- Do not load full-resolution galleries in feed previews.
+
+Choose a storage and realtime architecture based on existing services and actual free-tier limits. Never promise unlimited free storage, bandwidth or realtime usage.
+
+============================================================
+PART S — RECOMMENDED TECHNICAL ARCHITECTURE
+============================================================
+
+Preferred direction, subject to repository inspection:
+
+- Existing frontend framework: UI.
+- Existing Firebase Authentication: identity/session, if already integrated.
+- Neon PostgreSQL: authoritative structured social data, if this matches the existing architecture.
+- Cloudflare Workers: API/backend routes.
+- Existing storage or Cloudflare R2: media storage, selected according to current setup and cost.
+- Compatible managed realtime service or suitable Cloudflare realtime architecture: messaging and live updates.
+- Existing PWA setup: installation and offline application shell.
+
+Avoid storing duplicate authoritative copies of the same social data in multiple databases.
+
+Suggested dependencies only if compatible with the current framework:
+- lucide-react: icons (React only).
+- zod: validation.
+- date-fns: date formatting.
+- @tanstack/react-query: server-state management.
+- tiptap: rich-text editor.
+- react-hook-form: forms (React only).
+- sonner: toast messages (React only).
+- A compatible upload library only if needed.
+
+Do not install everything blindly. Inspect package.json, lockfiles, runtime and current component conventions first. Prefer existing dependencies where possible.
+
+============================================================
+PART T — SUGGESTED DATABASE MODEL
+============================================================
+
+If Neon PostgreSQL is selected, isolate the module in a community schema.
+
+Suggested tables:
+- community.profiles
+- community.institutions
+- community.posts
+- community.post_media
+- community.articles
+- community.comments
+- community.reactions
+- community.follows
+- community.friend_requests
+- community.friendships
+- community.bookmarks
+- community.conversations
+- community.conversation_members
+- community.messages
+- community.message_attachments
+- community.groups
+- community.group_members
+- community.group_posts
+- community.notifications
+- community.reports
+- community.blocks
+- community.hashtags
+- community.events
+- community.event_attendees
+- community.moderation_actions
+
+Add primary keys, foreign keys, uniqueness constraints, sensible deletion rules and indexes. Include created_at/updated_at where appropriate. Use migrations; never manually overwrite production schema.
+
+============================================================
+PART U — ROUTES AND MODULE ORGANIZATION
+============================================================
+
+Use the repository's established routing conventions. Possible route concepts:
+- /community
+- /community/explore
+- /community/create
+- /community/articles/:id
+- /community/profile/:username
+- /community/friends
+- /community/messages
+- /community/messages/:conversationId
+- /community/notifications
+- /community/groups
+- /community/groups/:groupId
+- /community/events
+- /community/saved
+- /community/settings
+- /community/moderation (authorized roles only)
+
+These are conceptual examples. Do not conflict with existing routes.
+
+Keep components, API services, schemas, migrations and tests modular.
+
+============================================================
+PART V — DEVELOPMENT WORKFLOW: DO NOT BREAK EXISTING FIRE COUNSEL
+============================================================
+
+Before coding:
+1. Inspect the complete repository structure.
+2. Identify frontend framework and version.
+3. Inspect existing package manifest and lockfile.
+4. Identify routing conventions.
+5. Inspect authentication and user identity.
+6. Inspect database connections and schema.
+7. Inspect Cloudflare Worker routes and bindings.
+8. Inspect Firebase configuration and storage usage.
+9. Inspect current PWA/offline behavior.
+10. Inspect existing design tokens and reusable components.
+11. Identify existing tests and deployment workflow.
+12. Produce a written architecture/integration plan.
+
+Then:
+- Create a separate community module.
+- Use additive database migrations.
+- Reuse existing auth.
+- Preserve existing APIs and routes.
+- Avoid broad refactors.
+- Do not delete or rename existing files without a documented reason.
+- Keep secrets out of source control.
+- Implement feature flags if useful for gradual rollout.
+
+Build in stages:
+1. Responsive UI shell and navigation.
+2. Profiles and institution directory.
+3. Feed and post creation.
+4. Articles and media.
+5. Comments, reactions, sharing and bookmarks.
+6. Follows and friendships.
+7. Explore and search.
+8. Messaging.
+9. Groups and communities.
+10. Notifications and events.
+11. Moderation and privacy.
+12. Performance, accessibility and deployment.
+
+After each stage:
+- Run existing tests.
+- Run new tests.
+- Run lint/type checks/build.
+- Test mobile and desktop.
+- Test API authorization.
+- Test database constraints.
+- Confirm existing Fire Counsel functions still work.
+
+Do not call a feature complete because a static screen exists. Every control must work, persist data appropriately and handle failures.
+
+============================================================
+PART W — ACCEPTANCE TESTS
+============================================================
+
+The system is not complete until these are tested:
+
+1. A user can sign in with the existing Fire Counsel account.
+2. A user from a different institution can register and use Community.
+3. A user can discover public users from other institutions.
+4. A user can create and update a profile.
+5. A user can publish a text post.
+6. A user can publish an article.
+7. A user can upload an image and attach it to a post.
+8. A user can edit and delete their own post.
+9. Another user can react and comment.
+10. A user can reply to a comment.
+11. A user can follow another user.
+12. A user can send and accept a friend request.
+13. A user can search public posts and people.
+14. A user can bookmark a post.
+15. Authorized users can message each other.
+16. A non-member cannot read a private conversation.
+17. Users can create and join groups according to group rules.
+18. Notifications are generated and can be marked read.
+19. Blocking prevents prohibited interactions.
+20. Reports reach the moderation queue.
+21. Unauthorized users cannot access admin/moderator actions.
+22. Private content never appears in public search.
+23. Mobile layouts work on narrow screens.
+24. Desktop layouts remain usable.
+25. Existing Fire Counsel learning, reading and examination features continue to work.
+
+============================================================
+PART X — FINAL DELIVERY REPORT
+============================================================
+
+At completion, provide:
+- Summary of implemented features.
+- New files and modified files.
+- Dependencies added and reasons.
+- Database migrations.
+- API routes.
+- Environment variables and binding requirements (names only; never reveal secret values).
+- Storage and realtime decisions.
+- Security rules.
+- Tests performed and results.
+- Deployment instructions.
+- Known limitations and future work.
+
+FINAL QUALITY STANDARD:
+Deliver a cohesive, polished, secure, responsive academic and professional social network that combines the social connection strengths of Facebook with the professional identity and discovery strengths of LinkedIn. It must remain unmistakably Fire Counsel and integrate safely with the existing application.

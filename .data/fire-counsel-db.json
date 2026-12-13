@@ -1,0 +1,1526 @@
+{
+  "siteConfig": {
+    "theme": {
+      "brandName": "Fire Counsel",
+      "accentColor": "#F97316",
+      "accentHoverColor": "#EA580C",
+      "surfaceTint": "obsidian",
+      "announcementText": "Inter-University Moot & Constitutional Research Symposium submissions close Dec 20.",
+      "announcementCtaLabel": "View Events"
+    },
+    "features": {
+      "enableExams": true,
+      "enableCommunity": true,
+      "enableMessaging": true,
+      "enableRegistration": true,
+      "showAnnouncementBanner": false
+    },
+    "texts": {
+      "brand.name": "Fire Counsel",
+      "brand.tagline": "More Than Learning Law.",
+      "nav.workspace": "Workspace",
+      "nav.community": "Community",
+      "nav.exams": "Exams",
+      "nav.library": "Library",
+      "nav.explore": "Explore",
+      "nav.friends": "Friends",
+      "nav.messages": "Messages",
+      "nav.notifications": "Notifications",
+      "nav.groups": "Groups",
+      "nav.events": "Events",
+      "nav.saved": "Saved",
+      "nav.profile": "Profile",
+      "nav.settings": "Settings",
+      "header.searchPlaceholder": "Search Fire Counsel...",
+      "header.createCta": "Create post",
+      "footer.adminLink": "Admin Studio",
+      "workspace.greeting": "Good afternoon",
+      "workspace.subtitle": "Your academic & legal study workspace",
+      "workspace.kpiWeeklyLabel": "This week",
+      "workspace.kpiStreakLabel": "Study streak",
+      "workspace.kpiUpcomingLabel": "Upcoming",
+      "workspace.continueHeading": "Continue learning",
+      "workspace.quickAccessTitle": "Quick Access",
+      "workspace.cardMaterialsTitle": "Course Materials",
+      "workspace.cardMaterialsDesc": "Cases, notes & statutes",
+      "workspace.cardExamsTitle": "Examination Centre",
+      "workspace.cardExamsDesc": "Create & manage exams",
+      "workspace.cardGroupsTitle": "Reading Groups",
+      "workspace.cardGroupsDesc": "Join or create a group",
+      "workspace.cardResultsTitle": "My Results",
+      "workspace.cardResultsDesc": "View your scores",
+      "workspace.communityBridgeTitle": "From Fire Counsel Community",
+      "exam.title": "Examination Centre",
+      "exam.subtitle": "Create, manage and take your examinations",
+      "exam.createBtn": "Create examination",
+      "exam.statUpcoming": "Upcoming",
+      "exam.statInProgress": "In progress",
+      "exam.statResults": "Results ready",
+      "exam.upcomingHeading": "Upcoming Examinations",
+      "exam.builderTitle": "Create Examination",
+      "exam.step1Label": "1. Select sources",
+      "exam.step2Label": "2. Exam settings",
+      "exam.coverageLabel": "Source Coverage",
+      "exam.generateBtn": "Generate exam paper",
+      "exam.submitBtn": "Submit Examination",
+      "exam.resultsTitle": "My Results",
+      "exam.breakdownHeading": "Breakdown",
+      "exam.feedbackHeading": "Feedback",
+      "feed.title": "Community Feed",
+      "feed.subtitle": "Connect across universities, share research & learn together",
+      "feed.composerPrompt": "Share an insight, legal analysis, or academic question...",
+      "feed.storiesTitle": "Active Scholars",
+      "feed.tabForYou": "For You",
+      "feed.tabFollowing": "Following",
+      "feed.tabFriends": "Friends",
+      "feed.tabLatest": "Latest",
+      "feed.tabAcademic": "Academic",
+      "feed.tabArticles": "Articles",
+      "feed.tabQuestions": "Questions",
+      "feed.emptyTitle": "No posts match this view yet",
+      "feed.emptyDesc": "Follow scholars from other institutions or publish the first insight.",
+      "feed.actionLike": "Like",
+      "feed.actionComment": "Comment",
+      "feed.actionRepost": "Repost",
+      "feed.actionSave": "Save",
+      "composer.modalTitle": "Create Post",
+      "composer.publishBtn": "Publish Post",
+      "composer.draftBtn": "Save Draft",
+      "composer.articleReferencesLabel": "References & Authorities",
+      "explore.title": "Explore",
+      "explore.subtitle": "Discover scholars, institutions, trending debates & events worldwide",
+      "explore.trendingTitle": "Trending Topics",
+      "explore.peopleTitle": "Recommended Scholars & Professionals",
+      "explore.institutionsTitle": "Institution Directory",
+      "explore.suggestInstBtn": "Suggest an institution",
+      "profile.followBtn": "Follow",
+      "profile.followingBtn": "Following",
+      "profile.addFriendBtn": "Add Friend",
+      "profile.messageBtn": "Message",
+      "profile.editBtn": "Edit Profile",
+      "friends.title": "Friends & Connections",
+      "friends.subtitle": "Manage friend requests, followers, and cross-university peers",
+      "messages.title": "Messages",
+      "messages.searchPlaceholder": "Search conversations...",
+      "messages.inputPlaceholder": "Write a message...",
+      "groups.title": "Groups & Communities",
+      "groups.subtitle": "Cross-institution study groups, research circles & student societies",
+      "groups.createBtn": "Create Group",
+      "events.title": "Upcoming Events",
+      "events.createBtn": "Host Event",
+      "notifications.title": "Notifications",
+      "notifications.markAllBtn": "Mark all read",
+      "saved.title": "Saved & My Content",
+      "settings.title": "Privacy & Account Settings",
+      "settings.subtitle": "Control profile visibility, messaging permissions, and account data"
+    },
+    "updatedAt": "2026-12-13T19:56:26.025Z"
+  },
+  "institutions": [
+    {
+      "id": "inst-unn",
+      "name": "University of Nigeria, Nsukka",
+      "shortName": "UNN",
+      "country": "Nigeria",
+      "type": "University",
+      "website": "https://www.unn.edu.ng",
+      "verified": true,
+      "status": "approved"
+    },
+    {
+      "id": "inst-unilag",
+      "name": "University of Lagos",
+      "shortName": "UNILAG",
+      "country": "Nigeria",
+      "type": "University",
+      "website": "https://unilag.edu.ng",
+      "verified": true,
+      "status": "approved"
+    },
+    {
+      "id": "inst-ui",
+      "name": "University of Ibadan",
+      "shortName": "UI",
+      "country": "Nigeria",
+      "type": "University",
+      "website": "https://ui.edu.ng",
+      "verified": true,
+      "status": "approved"
+    },
+    {
+      "id": "inst-abu",
+      "name": "Ahmadu Bello University",
+      "shortName": "ABU",
+      "country": "Nigeria",
+      "type": "University",
+      "website": "https://abu.edu.ng",
+      "verified": true,
+      "status": "approved"
+    },
+    {
+      "id": "inst-oxford",
+      "name": "University of Oxford",
+      "shortName": "Oxford",
+      "country": "United Kingdom",
+      "type": "University",
+      "website": "https://www.ox.ac.uk",
+      "verified": true,
+      "status": "approved"
+    },
+    {
+      "id": "inst-yabatech",
+      "name": "Yaba College of Technology",
+      "shortName": "YABATECH",
+      "country": "Nigeria",
+      "type": "Polytechnic",
+      "website": "https://yabatech.edu.ng",
+      "verified": true,
+      "status": "approved"
+    },
+    {
+      "id": "inst-ind",
+      "name": "Independent Scholars & Practitioners",
+      "shortName": "Independent",
+      "country": "Global",
+      "type": "Independent",
+      "website": "",
+      "verified": true,
+      "status": "approved"
+    }
+  ],
+  "users": [
+    {
+      "id": "u-chioma",
+      "username": "chiomaokafor",
+      "displayName": "Chioma Okafor",
+      "avatarUrl": "/src/assets/images/avatar_chioma_1797191201039.jpg",
+      "coverUrl": "/src/assets/images/campus_architecture_cover_1797191203833.jpg",
+      "bio": "Constitutional & Contract Law scholar at UNN. Exploring comparative African jurisprudence, moot advocacy, and open legal education.",
+      "country": "Nigeria",
+      "institutionId": "inst-unn",
+      "institutionName": "University of Nigeria, Nsukka",
+      "institutionType": "University",
+      "faculty": "Faculty of Law",
+      "academicLevel": "400 Level",
+      "professionalRole": "Law Student & Moot Oralist",
+      "skills": [
+        "Constitutional Law",
+        "Contract Drafting",
+        "Legal Research",
+        "Moot Advocacy"
+      ],
+      "careerInterests": [
+        "Appellate Litigation",
+        "Public Policy",
+        "Judicial Clerkship"
+      ],
+      "researchInterests": [
+        "Separation of Powers",
+        "Digital Rights",
+        "Commercial Remedies"
+      ],
+      "achievements": [
+        "National Moot Semi-Finalist 2026",
+        "Dean’s Honour Roll (3x)"
+      ],
+      "website": "https://firecounsel.edu/chioma",
+      "verified": true,
+      "role": "member",
+      "status": "active",
+      "isOnline": true,
+      "privacy": {
+        "profileVisibility": "public",
+        "showInstitution": true,
+        "showOnlineStatus": true,
+        "allowMessagesFrom": "everyone"
+      },
+      "studyHoursThisWeek": 12,
+      "studyStreakDays": 7,
+      "createdAt": "2026-01-12T09:00:00.000Z"
+    },
+    {
+      "id": "u-victor",
+      "username": "victoradewale",
+      "displayName": "Victor Adewale",
+      "avatarUrl": "/src/assets/images/avatar_victor_1797191202953.jpg",
+      "coverUrl": "/src/assets/images/campus_architecture_cover_1797191203833.jpg",
+      "bio": "Law Student | UNN | 300 Level — Justice, Knowledge, Impact. Building cross-university study tools and legal technology.",
+      "country": "Nigeria",
+      "institutionId": "inst-unn",
+      "institutionName": "University of Nigeria, Nsukka",
+      "institutionType": "University",
+      "faculty": "Faculty of Law",
+      "academicLevel": "300 Level",
+      "professionalRole": "Legal Tech Lead & Student",
+      "skills": [
+        "Jurisprudence",
+        "Legal Tech",
+        "Corporate Governance",
+        "Academic Writing"
+      ],
+      "careerInterests": [
+        "Technology Law",
+        "Venture Advisory",
+        "Legal Systems"
+      ],
+      "researchInterests": [
+        "AI Regulation",
+        "Contract Automation",
+        "African Continental Trade"
+      ],
+      "achievements": [
+        "Founder, UNN Legal Tech Clinic",
+        "Published 6 Research Briefs"
+      ],
+      "website": "https://victoradewale.org",
+      "verified": true,
+      "role": "admin",
+      "status": "active",
+      "isOnline": true,
+      "privacy": {
+        "profileVisibility": "public",
+        "showInstitution": true,
+        "showOnlineStatus": true,
+        "allowMessagesFrom": "everyone"
+      },
+      "studyHoursThisWeek": 15,
+      "studyStreakDays": 11,
+      "createdAt": "2026-01-05T08:00:00.000Z"
+    },
+    {
+      "id": "u-elena",
+      "username": "elenavance",
+      "displayName": "Dr. Elena Vance",
+      "avatarUrl": "/src/assets/images/avatar_elena_1797191201898.jpg",
+      "coverUrl": "/src/assets/images/article_gavel_hero_1797191203492.jpg",
+      "bio": "Postdoctoral Fellow in Comparative Constitutionalism & AI Governance at Oxford. Mentoring cross-border student research.",
+      "country": "United Kingdom",
+      "institutionId": "inst-oxford",
+      "institutionName": "University of Oxford",
+      "institutionType": "University",
+      "faculty": "Faculty of Law & Ethics",
+      "academicLevel": "Postdoctoral Fellow",
+      "professionalRole": "Researcher & Lecturer",
+      "skills": [
+        "Comparative Law",
+        "AI Governance",
+        "Empirical Legal Studies",
+        "Peer Review"
+      ],
+      "careerInterests": [
+        "Academic Publishing",
+        "International Tribunals"
+      ],
+      "researchInterests": [
+        "Algorithmic Due Process",
+        "Transnational Constitutionalism"
+      ],
+      "achievements": [
+        "Oxford Law Review Editor",
+        "2025 Comparative Law Prize"
+      ],
+      "website": "https://ox.ac.uk/people/evance",
+      "verified": true,
+      "role": "moderator",
+      "status": "active",
+      "isOnline": true,
+      "privacy": {
+        "profileVisibility": "public",
+        "showInstitution": true,
+        "showOnlineStatus": true,
+        "allowMessagesFrom": "everyone"
+      },
+      "studyHoursThisWeek": 9,
+      "studyStreakDays": 4,
+      "createdAt": "2026-01-08T11:30:00.000Z"
+    },
+    {
+      "id": "u-emmanuel",
+      "username": "emmanuelokeke",
+      "displayName": "Emmanuel Okeke",
+      "avatarUrl": "",
+      "coverUrl": "",
+      "bio": "Final-year LL.B candidate at University of Ibadan. Interested in criminal justice reform and appellate advocacy.",
+      "country": "Nigeria",
+      "institutionId": "inst-ui",
+      "institutionName": "University of Ibadan",
+      "institutionType": "University",
+      "faculty": "Faculty of Law",
+      "academicLevel": "500 Level",
+      "professionalRole": "Student Researcher",
+      "skills": [
+        "Criminal Procedure",
+        "Evidence",
+        "Oral Advocacy"
+      ],
+      "careerInterests": [
+        "Criminal Defence",
+        "Human Rights"
+      ],
+      "researchInterests": [
+        "Bail Reform",
+        "Strict Liability"
+      ],
+      "achievements": [
+        "UI Moot Chamber Secretary"
+      ],
+      "website": "",
+      "verified": false,
+      "role": "member",
+      "status": "active",
+      "isOnline": false,
+      "privacy": {
+        "profileVisibility": "public",
+        "showInstitution": true,
+        "showOnlineStatus": true,
+        "allowMessagesFrom": "everyone"
+      },
+      "studyHoursThisWeek": 8,
+      "studyStreakDays": 3,
+      "createdAt": "2026-02-01T14:00:00.000Z"
+    },
+    {
+      "id": "u-precious",
+      "username": "preciousdaniels",
+      "displayName": "Precious Daniels",
+      "avatarUrl": "",
+      "coverUrl": "",
+      "bio": "Commercial Law & IP enthusiast at UNILAG. Passionate about creator contracts, trademark enforcement, and fintech policy.",
+      "country": "Nigeria",
+      "institutionId": "inst-unilag",
+      "institutionName": "University of Lagos",
+      "institutionType": "University",
+      "faculty": "Faculty of Law",
+      "academicLevel": "400 Level",
+      "professionalRole": "Student & IP Analyst",
+      "skills": [
+        "Intellectual Property",
+        "Contract Law",
+        "Fintech Regulation"
+      ],
+      "careerInterests": [
+        "Corporate Finance",
+        "Entertainment Law"
+      ],
+      "researchInterests": [
+        "Copyright & Generative AI",
+        "Digital Commerce"
+      ],
+      "achievements": [
+        "UNILAG Commercial Law Essay Winner"
+      ],
+      "website": "",
+      "verified": false,
+      "role": "member",
+      "status": "active",
+      "isOnline": true,
+      "privacy": {
+        "profileVisibility": "public",
+        "showInstitution": true,
+        "showOnlineStatus": true,
+        "allowMessagesFrom": "everyone"
+      },
+      "studyHoursThisWeek": 11,
+      "studyStreakDays": 6,
+      "createdAt": "2026-02-10T10:15:00.000Z"
+    },
+    {
+      "id": "u-amina",
+      "username": "aminayusuf",
+      "displayName": "Amina Yusuf",
+      "avatarUrl": "",
+      "coverUrl": "",
+      "bio": "Computer Science & Legal Informatics undergraduate at ABU Zaria. Bridging natural language processing with statute indexing.",
+      "country": "Nigeria",
+      "institutionId": "inst-abu",
+      "institutionName": "Ahmadu Bello University",
+      "institutionType": "University",
+      "faculty": "Faculty of Computing",
+      "academicLevel": "300 Level",
+      "professionalRole": "Software & Data Scholar",
+      "skills": [
+        "Information Retrieval",
+        "Data Ethics",
+        "Python",
+        "Policy Analysis"
+      ],
+      "careerInterests": [
+        "Civic Tech",
+        "AI Safety"
+      ],
+      "researchInterests": [
+        "Legal Knowledge Graphs",
+        "Open Data Standards"
+      ],
+      "achievements": [
+        "ABU Hackathon First Place"
+      ],
+      "website": "",
+      "verified": false,
+      "role": "member",
+      "status": "active",
+      "isOnline": false,
+      "privacy": {
+        "profileVisibility": "public",
+        "showInstitution": true,
+        "showOnlineStatus": false,
+        "allowMessagesFrom": "followers"
+      },
+      "studyHoursThisWeek": 14,
+      "studyStreakDays": 9,
+      "createdAt": "2026-02-15T12:00:00.000Z"
+    },
+    {
+      "id": "u-kingsley",
+      "username": "kingsleychinedu",
+      "displayName": "Kingsley Chinedu",
+      "avatarUrl": "",
+      "coverUrl": "",
+      "bio": "Public Administration student at Yaba College of Technology. Studying local governance, regulatory compliance, and civic institutions.",
+      "country": "Nigeria",
+      "institutionId": "inst-yabatech",
+      "institutionName": "Yaba College of Technology",
+      "institutionType": "Polytechnic",
+      "faculty": "School of Management & Business Studies",
+      "academicLevel": "HND II",
+      "professionalRole": "Public Policy Student",
+      "skills": [
+        "Administrative Law",
+        "Policy Writing",
+        "Compliance"
+      ],
+      "careerInterests": [
+        "Public Sector Advisory",
+        "Regulatory Affairs"
+      ],
+      "researchInterests": [
+        "Municipal Governance",
+        "Administrative Justice"
+      ],
+      "achievements": [
+        "YABATECH Debate Finalist"
+      ],
+      "website": "",
+      "verified": false,
+      "role": "member",
+      "status": "active",
+      "isOnline": true,
+      "privacy": {
+        "profileVisibility": "public",
+        "showInstitution": true,
+        "showOnlineStatus": true,
+        "allowMessagesFrom": "everyone"
+      },
+      "studyHoursThisWeek": 6,
+      "studyStreakDays": 2,
+      "createdAt": "2026-03-01T09:30:00.000Z"
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-contract",
+      "title": "Contract Law",
+      "code": "LAW 201",
+      "department": "Commercial & Private Law",
+      "description": "Formation of valid contracts, offer and acceptance, consideration, intention to create legal relations, and privity.",
+      "progressPercent": 74,
+      "currentTopic": "Offer and Acceptance"
+    },
+    {
+      "id": "course-constitutional",
+      "title": "Constitutional Law",
+      "code": "LAW 302",
+      "department": "Public & International Law",
+      "description": "Constitutional supremacy, separation of powers, federalism, fundamental rights, and judicial review.",
+      "progressPercent": 58,
+      "currentTopic": "Fundamental Rights"
+    },
+    {
+      "id": "course-criminal",
+      "title": "Criminal Law",
+      "code": "LAW 305",
+      "department": "Public Law",
+      "description": "Elements of criminal liability, actus reus, mens rea, causation, strict liability, and general defences.",
+      "progressPercent": 45,
+      "currentTopic": "Actus Reus & Mens Rea"
+    },
+    {
+      "id": "course-tech-ethics",
+      "title": "Technology & Legal Governance",
+      "code": "INT 410",
+      "department": "Interdisciplinary Studies",
+      "description": "Digital rights, data protection frameworks, algorithmic transparency, and cross-border electronic commerce.",
+      "progressPercent": 82,
+      "currentTopic": "Algorithmic Accountability"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-offer-acceptance",
+      "courseId": "course-contract",
+      "type": "topic",
+      "title": "Offer and Acceptance",
+      "citation": "Topic 02 · Formation of Contracts",
+      "summary": "Distinguishing valid offers from invitations to treat, communication of acceptance, postal rule exceptions, and revocation.",
+      "content": "An offer is a definite, unequivocal willingness to be bound upon specific terms without further negotiation. It must be distinguished from an invitation to treat such as shop displays (Fisher v Bell) or advertisements generally, unless clear unilateral intention is shown (Carlill v Carbolic Smoke Ball Co). Acceptance must mirror the offer unconditionally and be communicated, save where the postal rule applies (Adams v Lindsell), provided revocation has not taken effect prior to posting (Byrne v Van Tienhoven).",
+      "keywords": [
+        "offer",
+        "acceptance",
+        "invitation to treat",
+        "postal rule",
+        "revocation",
+        "Carlill"
+      ]
+    },
+    {
+      "id": "src-carlill",
+      "courseId": "course-contract",
+      "type": "case",
+      "title": "Carlill v Carbolic Smoke Ball Co",
+      "citation": "[1893] 1 QB 256 (CA)",
+      "summary": "Unilateral offers made to the whole world can be accepted by performance of conditions without prior notification.",
+      "content": "The defendants advertised a £100 reward to anyone contracting influenza after using their smoke ball as directed, depositing £1,000 in a bank to show sincerity. Held: The advertisement was not mere puffery; the £1,000 deposit demonstrated serious intention to be bound. An offer may be made to the world at large and accepted by performing the stipulated conditions.",
+      "keywords": [
+        "Carlill",
+        "unilateral offer",
+        "mere puff",
+        "performance",
+        "consideration"
+      ]
+    },
+    {
+      "id": "src-adams",
+      "courseId": "course-contract",
+      "type": "case",
+      "title": "Adams v Lindsell",
+      "citation": "(1818) 1 B & Ald 681",
+      "summary": "Origin of the postal rule: acceptance by post takes effect when the letter is properly posted.",
+      "content": "Where post is a contemplated and reasonable means of communication, a binding contract is formed at the moment the offeree posts a properly stamped and addressed letter of acceptance, even if delayed or lost in transit. Compare with Byrne v Van Tienhoven (1880), where revocation of an offer is only effective upon actual receipt by the offeree.",
+      "keywords": [
+        "Adams v Lindsell",
+        "postal rule",
+        "Byrne v Van Tienhoven",
+        "communication"
+      ]
+    },
+    {
+      "id": "src-ng-contract-notes",
+      "courseId": "course-contract",
+      "type": "document",
+      "title": "Nigerian Contract Law Notes",
+      "citation": "Fire Counsel Study Compendium · Ch. 1–4",
+      "summary": "Comprehensive comparative notes covering Nigerian appellate decisions on offer, acceptance, consideration, and electronic contracting.",
+      "content": "Nigerian courts consistently affirm common law principles of contract formation alongside statutory modifications. In Orient Bank (Nig) Plc v Bilante International Ltd, the court emphasized that a valid contract requires an offer, unqualified acceptance, consideration, and intention to create legal relations. Electronic acceptance under modern commerce statutes aligns with instantaneous communication rules (Entores v Miles Far East Corp).",
+      "keywords": [
+        "Orient Bank",
+        "consideration",
+        "electronic acceptance",
+        "Entores",
+        "unqualified acceptance"
+      ]
+    },
+    {
+      "id": "src-fundamental-rights",
+      "courseId": "course-constitutional",
+      "type": "topic",
+      "title": "Fundamental Rights & Judicial Review",
+      "citation": "Chapter IV · 1999 Constitution",
+      "summary": "Scope of enforceable fundamental rights, locus standi expansion, and constitutional supremacy over conflicting legislation.",
+      "content": "Under constitutional supremacy, any statute inconsistent with constitutional provisions is void to the extent of its inconsistency. Fundamental Rights Enforcement Rules allow broad access to the High Court when executive or legislative action infringes dignity, liberty, fair hearing, or expression.",
+      "keywords": [
+        "constitutional supremacy",
+        "fundamental rights",
+        "judicial review",
+        "fair hearing",
+        "locus standi"
+      ]
+    },
+    {
+      "id": "src-marbury",
+      "courseId": "course-constitutional",
+      "type": "case",
+      "title": "Marbury v Madison & AG Bendel",
+      "citation": "5 U.S. 137 (1803) · (1981) 10 SC 1",
+      "summary": "Foundational authorities establishing judicial review of legislative and executive constitutionality.",
+      "content": "Courts bear the constitutional duty to say what the law is and invalidate enactments that violate constitutional procedure or substantive guarantees.",
+      "keywords": [
+        "Marbury v Madison",
+        "AG Bendel",
+        "judicial review",
+        "separation of powers"
+      ]
+    },
+    {
+      "id": "src-actus-mens",
+      "courseId": "course-criminal",
+      "type": "topic",
+      "title": "Actus Reus & Mens Rea",
+      "citation": "Module 03 · Elements of Crime",
+      "summary": "Concurrence of prohibited conduct and culpable mental state, burden of proof, and intention/recklessness distinctions.",
+      "content": "Under Woolmington v DPP, the prosecution bears the golden thread burden of proving both actus reus and mens rea beyond reasonable doubt. Coincidence in time and causation principles govern criminal responsibility.",
+      "keywords": [
+        "actus reus",
+        "mens rea",
+        "Woolmington",
+        "burden of proof",
+        "intention"
+      ]
+    },
+    {
+      "id": "src-ai-governance",
+      "courseId": "course-tech-ethics",
+      "type": "document",
+      "title": "Algorithmic Transparency & Due Process",
+      "citation": "Interdisciplinary Brief · 2026",
+      "summary": "Evaluating automated decision-making in administrative law and public-sector compliance.",
+      "content": "Administrative fairness requires explainability, contestability, and human oversight when automated scoring or predictive systems affect statutory rights.",
+      "keywords": [
+        "algorithmic transparency",
+        "due process",
+        "explainability",
+        "oversight"
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "exam-sample-completed",
+      "userId": "u-chioma",
+      "title": "Contract Law — Practice Exam",
+      "courseId": "course-contract",
+      "courseName": "Contract Law",
+      "sourceIds": [
+        "src-offer-acceptance",
+        "src-carlill",
+        "src-adams",
+        "src-ng-contract-notes"
+      ],
+      "format": "Problem question",
+      "durationMinutes": 120,
+      "questionCount": 3,
+      "difficulty": "Moderate",
+      "markingOption": "Fire Counsel marking guide",
+      "status": "completed",
+      "scheduledDate": "2026-12-11T19:56:26.025Z",
+      "questions": [
+        {
+          "id": "eq-1",
+          "prompt": "Assume a merchant publishes an offer to sell goods at a stated price. A customer sends an acceptance by post which arrives after the offer has been withdrawn. Advise on the legal effect of the acceptance.",
+          "marks": 23,
+          "sourceIds": [
+            "src-offer-acceptance",
+            "src-adams"
+          ],
+          "expectedConcepts": [
+            "Adams v Lindsell",
+            "Byrne v Van Tienhoven",
+            "postal rule",
+            "revocation"
+          ],
+          "modelAnswer": "Apply the postal rule (Adams v Lindsell): acceptance takes effect upon posting if post is contemplated. Under Byrne v Van Tienhoven, revocation of an offer is only effective when communicated to the offeree. If the letter of acceptance was posted before notice of revocation reached the customer, a binding contract exists."
+        },
+        {
+          "id": "eq-2",
+          "prompt": "Distinguish an invitation to treat from a unilateral offer, citing Carlill v Carbolic Smoke Ball Co and evaluating intention to create legal relations.",
+          "marks": 23,
+          "sourceIds": [
+            "src-carlill",
+            "src-offer-acceptance"
+          ],
+          "expectedConcepts": [
+            "Carlill",
+            "unilateral offer",
+            "invitation to treat",
+            "consideration"
+          ],
+          "modelAnswer": "Contrast general advertisements/displays (Fisher v Bell) with clear unilateral commitments backed by objective earnestness (Carlill v Carbolic Smoke Ball Co). Performance of the stipulated act constitutes both acceptance and consideration."
+        },
+        {
+          "id": "eq-3",
+          "prompt": "Critically assess how electronic communications affect traditional postal rule principles under modern Nigerian and Commonwealth contract jurisprudence.",
+          "marks": 54,
+          "sourceIds": [
+            "src-ng-contract-notes",
+            "src-adams"
+          ],
+          "expectedConcepts": [
+            "Entores",
+            "instantaneous",
+            "postal rule",
+            "Orient Bank"
+          ],
+          "modelAnswer": "Analyze Entores v Miles Far East Corp regarding instantaneous communication requiring actual receipt, contrasted with non-instantaneous postal transmission, and situate within Orient Bank Plc v Bilante International Ltd."
+        }
+      ],
+      "answers": {
+        "eq-1": "Under Adams v Lindsell, an acceptance sent by post takes effect the moment it is properly posted, not upon receipt. Under Byrne v Van Tienhoven, revocation of an offer is effective only when actually received by the offeree. Therefore, if posted before revocation arrived, the contract is binding.",
+        "eq-2": "An invitation to treat invites negotiation, whereas a unilateral offer like Carlill v Carbolic Smoke Ball Co binds the offeror to the world at large once the offeree performs the specified conditions.",
+        "eq-3": "Electronic communications generally follow instantaneous rules rather than the postal rule, requiring receipt during ordinary business hours."
+      },
+      "result": {
+        "totalScore": 68,
+        "maxScore": 100,
+        "percentage": 68,
+        "band": "Credit",
+        "summaryFeedback": "Good analysis. Strengthen your application of authorities in Question 3.",
+        "breakdown": [
+          {
+            "questionId": "eq-1",
+            "awardedMarks": 22,
+            "maxMarks": 23,
+            "feedback": "Strong command of Adams v Lindsell and Byrne v Van Tienhoven.",
+            "matchedConcepts": [
+              "Adams v Lindsell",
+              "Byrne v Van Tienhoven",
+              "postal rule",
+              "revocation"
+            ],
+            "missingConcepts": []
+          },
+          {
+            "questionId": "eq-2",
+            "awardedMarks": 21,
+            "maxMarks": 23,
+            "feedback": "Clear distinction between invitation to treat and unilateral offer.",
+            "matchedConcepts": [
+              "Carlill",
+              "unilateral offer",
+              "invitation to treat"
+            ],
+            "missingConcepts": [
+              "consideration"
+            ]
+          },
+          {
+            "questionId": "eq-3",
+            "awardedMarks": 25,
+            "maxMarks": 54,
+            "feedback": "Strengthen your citation of Entores and Nigerian appellate decisions like Orient Bank.",
+            "matchedConcepts": [
+              "postal rule",
+              "instantaneous"
+            ],
+            "missingConcepts": [
+              "Entores",
+              "Orient Bank"
+            ]
+          }
+        ],
+        "completedAt": "2026-12-11T20:56:26.025Z"
+      },
+      "createdAt": "2026-12-11T17:56:26.025Z"
+    },
+    {
+      "id": "exam-upcoming-1",
+      "userId": "u-chioma",
+      "title": "Contract Law — Offer, Acceptance & Consideration",
+      "courseId": "course-contract",
+      "courseName": "Contract Law",
+      "sourceIds": [
+        "src-offer-acceptance",
+        "src-carlill"
+      ],
+      "format": "Mixed",
+      "durationMinutes": 120,
+      "questionCount": 2,
+      "difficulty": "Moderate",
+      "markingOption": "Fire Counsel marking guide",
+      "status": "upcoming",
+      "scheduledDate": "2026-12-15T19:56:26.025Z",
+      "questions": [
+        {
+          "id": "uq-1",
+          "prompt": "Explain the legal effect of a counter-offer on an original offer, citing Hyde v Wrench.",
+          "marks": 50,
+          "sourceIds": [
+            "src-offer-acceptance"
+          ],
+          "expectedConcepts": [
+            "counter-offer",
+            "Hyde v Wrench",
+            "rejection",
+            "acceptance"
+          ],
+          "modelAnswer": "A counter-offer operates as a rejection destroying the original offer (Hyde v Wrench), distinguishable from a mere request for information (Stevenson v McLean)."
+        },
+        {
+          "id": "uq-2",
+          "prompt": "Evaluate whether performance of an existing contractual duty can constitute good consideration.",
+          "marks": 50,
+          "sourceIds": [
+            "src-ng-contract-notes"
+          ],
+          "expectedConcepts": [
+            "consideration",
+            "Stilk v Myrick",
+            "Williams v Roffey"
+          ],
+          "modelAnswer": "Examine Stilk v Myrick alongside the practical benefit exception in Williams v Roffey Bros."
+        }
+      ],
+      "answers": {},
+      "createdAt": "2026-12-13T07:56:26.025Z"
+    },
+    {
+      "id": "exam-upcoming-2",
+      "userId": "u-chioma",
+      "title": "Constitutional Law — Fundamental Rights",
+      "courseId": "course-constitutional",
+      "courseName": "Constitutional Law",
+      "sourceIds": [
+        "src-fundamental-rights",
+        "src-marbury"
+      ],
+      "format": "Essay",
+      "durationMinutes": 90,
+      "questionCount": 2,
+      "difficulty": "Rigorous",
+      "markingOption": "Combined",
+      "status": "upcoming",
+      "scheduledDate": "2026-12-18T19:56:26.025Z",
+      "questions": [
+        {
+          "id": "cq-1",
+          "prompt": "Discuss how constitutional supremacy empowers judicial review of executive action.",
+          "marks": 50,
+          "sourceIds": [
+            "src-fundamental-rights",
+            "src-marbury"
+          ],
+          "expectedConcepts": [
+            "constitutional supremacy",
+            "judicial review",
+            "Marbury v Madison"
+          ],
+          "modelAnswer": "Trace constitutional supremacy and judicial duty to strike down inconsistent acts."
+        },
+        {
+          "id": "cq-2",
+          "prompt": "Assess the evolution of locus standi in fundamental rights litigation.",
+          "marks": 50,
+          "sourceIds": [
+            "src-fundamental-rights"
+          ],
+          "expectedConcepts": [
+            "locus standi",
+            "fundamental rights",
+            "fair hearing"
+          ],
+          "modelAnswer": "Contrast restrictive standing rules with liberalized Fundamental Rights Enforcement Procedure Rules."
+        }
+      ],
+      "answers": {},
+      "createdAt": "2026-12-13T11:56:26.025Z"
+    }
+  ],
+  "posts": [
+    {
+      "id": "post-1",
+      "authorId": "u-chioma",
+      "type": "post",
+      "body": "Constitutional Law is the living architecture of democratic accountability. Looking across recent appellate jurisprudence from Nigeria, Ghana, and the UK, how can student moot courts sharpen our grasp of separation-of-powers boundaries before practice?",
+      "mediaUrls": [
+        "/src/assets/images/article_gavel_hero_1797191203492.jpg"
+      ],
+      "topicTags": [
+        "ConstitutionalLaw",
+        "MootCourt",
+        "LegalEducation"
+      ],
+      "category": "Constitutional Law",
+      "audience": "public",
+      "status": "published",
+      "reactionsByUser": {
+        "u-victor": "insightful",
+        "u-elena": "like",
+        "u-emmanuel": "like",
+        "u-precious": "applaud"
+      },
+      "repostUserIds": [
+        "u-victor",
+        "u-emmanuel"
+      ],
+      "createdAt": "2026-12-13T17:56:26.025Z",
+      "updatedAt": "2026-12-13T17:56:26.025Z"
+    },
+    {
+      "id": "post-2",
+      "authorId": "u-victor",
+      "type": "article",
+      "title": "The Future of Cross-University Legal Research in Africa",
+      "subtitle": "Why open citation networks and shared study communities accelerate scholarship across institutions",
+      "body": "For decades, law faculties and polytechnics operated largely inside isolated campus silos—each duplicating case summaries, moot briefs, and seminar debates.\n\nWhen students at UNN, UNILAG, UI, ABU, and international researchers collaborate on shared statutory analyses, everyone’s standard of reasoning rises.\n\nThree practical shifts make this durable:\n1. Open, peer-reviewed case briefs linked directly to primary authorities.\n2. Cross-institution reading groups that pair foundational undergraduates with postgraduate researchers.\n3. Honest verification of academic roles without excluding independent learners or non-law disciplines.",
+      "coverImage": "/src/assets/images/campus_architecture_cover_1797191203833.jpg",
+      "mediaUrls": [],
+      "references": "1. 1999 Constitution of the Federal Republic of Nigeria\n2. Carlill v Carbolic Smoke Ball Co [1893] 1 QB 256\n3. African Charter on Human and Peoples’ Rights",
+      "topicTags": [
+        "NigeriaLaw",
+        "LegalResearch",
+        "CrossUniversity"
+      ],
+      "category": "Academic Research",
+      "audience": "public",
+      "status": "published",
+      "reactionsByUser": {
+        "u-chioma": "insightful",
+        "u-elena": "applaud",
+        "u-amina": "like"
+      },
+      "repostUserIds": [
+        "u-chioma"
+      ],
+      "createdAt": "2026-12-13T14:56:26.025Z",
+      "updatedAt": "2026-12-13T14:56:26.025Z"
+    },
+    {
+      "id": "post-3",
+      "authorId": "u-elena",
+      "type": "question",
+      "title": "Should automated administrative scoring tools require mandatory human-in-the-loop appeal rights?",
+      "body": "Working with students from Computer Science and Law this semester: where should statutory due process draw the line between automated triage and binding decisions? Share citations or technical perspectives from your discipline.",
+      "mediaUrls": [],
+      "topicTags": [
+        "AIGovernance",
+        "TechAndLaw",
+        "LegalResearch"
+      ],
+      "category": "Technology & Ethics",
+      "audience": "public",
+      "status": "published",
+      "reactionsByUser": {
+        "u-amina": "insightful",
+        "u-victor": "like"
+      },
+      "repostUserIds": [],
+      "createdAt": "2026-12-13T10:56:26.025Z",
+      "updatedAt": "2026-12-13T10:56:26.025Z"
+    },
+    {
+      "id": "post-4",
+      "authorId": "u-precious",
+      "type": "poll",
+      "title": "Weekend Study Sprint: Which module should we host a cross-campus breakdown on?",
+      "body": "Vote below and drop your toughest problem questions in the comments — open to all universities and polytechnics!",
+      "mediaUrls": [],
+      "topicTags": [
+        "LawStudents",
+        "StudyGroup"
+      ],
+      "category": "Contract Law",
+      "audience": "public",
+      "pollOptions": [
+        {
+          "id": "opt-1",
+          "text": "Postal Rule & Electronic Acceptance",
+          "voterIds": [
+            "u-chioma",
+            "u-victor"
+          ]
+        },
+        {
+          "id": "opt-2",
+          "text": "Consideration & Promissory Estoppel",
+          "voterIds": [
+            "u-emmanuel"
+          ]
+        },
+        {
+          "id": "opt-3",
+          "text": "Fundamental Rights Enforcement Procedure",
+          "voterIds": [
+            "u-kingsley"
+          ]
+        }
+      ],
+      "status": "published",
+      "reactionsByUser": {
+        "u-chioma": "like",
+        "u-kingsley": "like"
+      },
+      "repostUserIds": [],
+      "createdAt": "2026-12-13T05:56:26.025Z",
+      "updatedAt": "2026-12-13T05:56:26.025Z"
+    },
+    {
+      "id": "post-5",
+      "authorId": "u-amina",
+      "type": "post",
+      "body": "Just uploaded our open statute-indexing schema notes for fellow Computer Science and Law students building legal search tools. Clean citations + transparent evaluation metrics make all the difference.",
+      "mediaUrls": [],
+      "documentAttachment": {
+        "name": "Statute_Indexing_Architecture_2026.pdf",
+        "fileType": "PDF Document",
+        "sizeLabel": "1.4 MB"
+      },
+      "topicTags": [
+        "LegalTech",
+        "OpenResearch"
+      ],
+      "category": "Technology & Ethics",
+      "audience": "public",
+      "groupId": "grp-tech",
+      "status": "published",
+      "reactionsByUser": {
+        "u-victor": "applaud",
+        "u-elena": "insightful"
+      },
+      "repostUserIds": [],
+      "createdAt": "2026-12-12T23:56:26.025Z",
+      "updatedAt": "2026-12-12T23:56:26.025Z"
+    }
+  ],
+  "comments": [
+    {
+      "id": "com-1",
+      "postId": "post-1",
+      "authorId": "u-emmanuel",
+      "body": "Moot courts bridge the gap between textbook doctrine and oral persuasion under pressure. Our UI chamber saw huge improvements once we introduced cross-university judging panels.",
+      "reactionsByUser": {
+        "u-chioma": true,
+        "u-victor": true
+      },
+      "createdAt": "2026-12-13T18:26:26.025Z"
+    },
+    {
+      "id": "com-2",
+      "postId": "post-1",
+      "parentId": "com-1",
+      "authorId": "u-chioma",
+      "body": "Completely agree @emmanuelokeke — external judges force much tighter authority citations.",
+      "reactionsByUser": {
+        "u-emmanuel": true
+      },
+      "createdAt": "2026-12-13T18:56:26.025Z"
+    },
+    {
+      "id": "com-3",
+      "postId": "post-3",
+      "authorId": "u-amina",
+      "body": "From an ML perspective, any high-stakes administrative score without a human appeal path violates basic contestability and auditability standards.",
+      "reactionsByUser": {
+        "u-elena": true
+      },
+      "createdAt": "2026-12-13T12:56:26.025Z"
+    }
+  ],
+  "follows": [
+    {
+      "followerId": "u-chioma",
+      "followingId": "u-victor",
+      "createdAt": "2026-12-05T11:56:26.025Z"
+    },
+    {
+      "followerId": "u-chioma",
+      "followingId": "u-elena",
+      "createdAt": "2026-12-06T07:56:26.025Z"
+    },
+    {
+      "followerId": "u-chioma",
+      "followingId": "u-amina",
+      "createdAt": "2026-12-07T13:56:26.025Z"
+    },
+    {
+      "followerId": "u-victor",
+      "followingId": "u-chioma",
+      "createdAt": "2026-12-05T11:56:26.025Z"
+    },
+    {
+      "followerId": "u-victor",
+      "followingId": "u-elena",
+      "createdAt": "2026-12-07T03:56:26.025Z"
+    },
+    {
+      "followerId": "u-elena",
+      "followingId": "u-chioma",
+      "createdAt": "2026-12-07T23:56:26.025Z"
+    },
+    {
+      "followerId": "u-precious",
+      "followingId": "u-chioma",
+      "createdAt": "2026-12-09T15:56:26.025Z"
+    },
+    {
+      "followerId": "u-emmanuel",
+      "followingId": "u-chioma",
+      "createdAt": "2026-12-10T01:56:26.025Z"
+    }
+  ],
+  "friendRequests": [
+    {
+      "id": "fr-pending-1",
+      "fromUserId": "u-precious",
+      "toUserId": "u-chioma",
+      "status": "pending",
+      "createdAt": "2026-12-13T16:56:26.025Z"
+    }
+  ],
+  "friendships": [
+    {
+      "id": "fs-1",
+      "userA": "u-chioma",
+      "userB": "u-victor",
+      "createdAt": "2026-12-01T07:56:26.025Z"
+    },
+    {
+      "id": "fs-2",
+      "userA": "u-chioma",
+      "userB": "u-emmanuel",
+      "createdAt": "2026-12-03T19:56:26.025Z"
+    }
+  ],
+  "blocks": [],
+  "bookmarks": [
+    {
+      "userId": "u-chioma",
+      "postId": "post-2",
+      "createdAt": "2026-12-13T15:56:26.025Z"
+    }
+  ],
+  "groups": [
+    {
+      "id": "grp-unn-law",
+      "name": "UNN Law Students",
+      "description": "Official study & research circle for Faculty of Law students at the University of Nigeria, Nsukka.",
+      "category": "University Chapter",
+      "visibility": "public",
+      "discoverable": true,
+      "rules": [
+        "Cite primary cases or statutes when posting legal summaries.",
+        "Keep academic critiques constructive and respectful.",
+        "No sharing of unauthorized exam papers."
+      ],
+      "institutionSpan": "University of Nigeria, Nsukka",
+      "memberIds": [
+        "u-chioma",
+        "u-victor"
+      ],
+      "pendingIds": [],
+      "adminIds": [
+        "u-victor"
+      ],
+      "coverUrl": "/src/assets/images/campus_architecture_cover_1797191203833.jpg",
+      "accentTone": "#16A34A",
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "grp-ng-network",
+      "name": "Nigerian Law & Scholars Network",
+      "description": "Cross-university collaboration across UNN, UNILAG, UI, ABU, polytechnics, and law school candidates.",
+      "category": "Cross-Institution",
+      "visibility": "public",
+      "discoverable": true,
+      "rules": [
+        "Open to students and scholars from any accredited institution.",
+        "Tag posts clearly by subject area."
+      ],
+      "institutionSpan": "Cross-University (Nigeria & Diaspora)",
+      "memberIds": [
+        "u-chioma",
+        "u-victor",
+        "u-emmanuel",
+        "u-precious",
+        "u-kingsley"
+      ],
+      "pendingIds": [],
+      "adminIds": [
+        "u-chioma",
+        "u-victor"
+      ],
+      "accentTone": "#F97316",
+      "createdAt": "2026-01-20T10:00:00.000Z"
+    },
+    {
+      "id": "grp-constitutional",
+      "name": "Constitutional & Comparative Research",
+      "description": "Weekly seminar discussions on fundamental rights, federalism, and comparative public law.",
+      "category": "Academic Research",
+      "visibility": "public",
+      "discoverable": true,
+      "rules": [
+        "Submit structured commentary with verifiable references."
+      ],
+      "institutionSpan": "Global Inter-University",
+      "memberIds": [
+        "u-chioma",
+        "u-elena",
+        "u-emmanuel"
+      ],
+      "pendingIds": [],
+      "adminIds": [
+        "u-elena"
+      ],
+      "accentTone": "#2563EB",
+      "createdAt": "2026-02-01T10:00:00.000Z"
+    },
+    {
+      "id": "grp-tech",
+      "name": "Technology, AI & Innovation",
+      "description": "Bridging computing students, legal scholars, and policy researchers on algorithmic governance.",
+      "category": "Interdisciplinary",
+      "visibility": "public",
+      "discoverable": true,
+      "rules": [
+        "Welcome diverse disciplines—explain technical or legal jargon clearly."
+      ],
+      "institutionSpan": "Global Cross-Disciplinary",
+      "memberIds": [
+        "u-victor",
+        "u-elena",
+        "u-amina"
+      ],
+      "pendingIds": [],
+      "adminIds": [
+        "u-amina"
+      ],
+      "accentTone": "#EA580C",
+      "createdAt": "2026-02-05T10:00:00.000Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-1",
+      "title": "Legal Research & Citation Workshop",
+      "description": "Hands-on session covering structured IRAC problem solving, primary authority verification, and comparative case analysis.",
+      "dateTime": "2026-12-20T19:56:26.025Z",
+      "timezone": "WAT (UTC+1)",
+      "format": "Hybrid",
+      "venueOrLink": "UNN Law Auditorium & Live Stream",
+      "organizerId": "u-chioma",
+      "groupId": "grp-ng-network",
+      "visibility": "public",
+      "attendingIds": [
+        "u-chioma",
+        "u-victor",
+        "u-precious"
+      ],
+      "interestedIds": [
+        "u-kingsley"
+      ],
+      "cancelled": false,
+      "createdAt": "2026-12-10T19:56:26.025Z"
+    },
+    {
+      "id": "ev-2",
+      "title": "Inter-University Moot Court Competition",
+      "description": "Cross-campus oral advocacy rounds featuring teams from UNN, UNILAG, UI, and ABU.",
+      "dateTime": "2026-12-31T19:56:26.025Z",
+      "timezone": "WAT (UTC+1)",
+      "format": "Physical",
+      "venueOrLink": "Faculty Moot Chamber, University of Ibadan",
+      "organizerId": "u-emmanuel",
+      "visibility": "public",
+      "attendingIds": [
+        "u-emmanuel",
+        "u-chioma"
+      ],
+      "interestedIds": [
+        "u-victor"
+      ],
+      "cancelled": false,
+      "createdAt": "2026-12-11T07:56:26.025Z"
+    },
+    {
+      "id": "ev-3",
+      "title": "AI in Legal Education & Due Process",
+      "description": "International colloquium led by Dr. Elena Vance and Amina Yusuf on ethical AI research tools.",
+      "dateTime": "2027-01-07T19:56:26.025Z",
+      "timezone": "GMT (UTC+0)",
+      "format": "Online",
+      "venueOrLink": "https://meet.firecounsel.edu/ai-colloquium",
+      "organizerId": "u-elena",
+      "groupId": "grp-tech",
+      "visibility": "public",
+      "attendingIds": [
+        "u-elena",
+        "u-amina",
+        "u-victor"
+      ],
+      "interestedIds": [
+        "u-chioma"
+      ],
+      "cancelled": false,
+      "createdAt": "2026-12-11T19:56:26.025Z"
+    }
+  ],
+  "conversations": [
+    {
+      "id": "conv-1",
+      "isGroup": false,
+      "participantIds": [
+        "u-chioma",
+        "u-victor"
+      ],
+      "mutedBy": [],
+      "updatedAt": "2026-12-13T19:56:38.464Z"
+    },
+    {
+      "id": "conv-2",
+      "isGroup": false,
+      "participantIds": [
+        "u-chioma",
+        "u-elena"
+      ],
+      "mutedBy": [],
+      "updatedAt": "2026-12-13T15:56:26.025Z"
+    },
+    {
+      "id": "conv-3",
+      "isGroup": true,
+      "title": "Law Students Study Group",
+      "participantIds": [
+        "u-chioma",
+        "u-victor",
+        "u-emmanuel",
+        "u-precious"
+      ],
+      "mutedBy": [],
+      "updatedAt": "2026-12-13T13:56:26.025Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-1",
+      "conversationId": "conv-1",
+      "senderId": "u-victor",
+      "body": "Thanks for sharing the Constitutional Law seminar notes earlier!",
+      "reactionsByUser": {
+        "u-chioma": "❤️"
+      },
+      "readBy": [
+        "u-victor",
+        "u-chioma"
+      ],
+      "createdAt": "2026-12-13T18:56:26.025Z"
+    },
+    {
+      "id": "msg-2",
+      "conversationId": "conv-1",
+      "senderId": "u-chioma",
+      "body": "You're welcome! Let's review the judicial review authorities before Friday's moot.",
+      "reactionsByUser": {},
+      "readBy": [
+        "u-chioma",
+        "u-victor"
+      ],
+      "createdAt": "2026-12-13T19:26:26.025Z"
+    },
+    {
+      "id": "msg-3",
+      "conversationId": "conv-2",
+      "senderId": "u-elena",
+      "body": "Your comparative separation-of-powers outline is very crisp. Would you like to co-present at the online colloquium?",
+      "reactionsByUser": {},
+      "readBy": [
+        "u-elena"
+      ],
+      "createdAt": "2026-12-13T15:56:26.025Z"
+    },
+    {
+      "id": "msg-4",
+      "conversationId": "conv-3",
+      "senderId": "u-emmanuel",
+      "body": "Great! See everyone at the Contract Law practice sprint at 6 PM WAT.",
+      "reactionsByUser": {},
+      "readBy": [
+        "u-emmanuel",
+        "u-chioma"
+      ],
+      "createdAt": "2026-12-13T13:56:26.025Z"
+    },
+    {
+      "id": "msg-1797191798464",
+      "conversationId": "conv-1",
+      "senderId": "u-chioma",
+      "body": "Confirmed for Friday moot!",
+      "reactionsByUser": {},
+      "readBy": [
+        "u-chioma"
+      ],
+      "createdAt": "2026-12-13T19:56:38.464Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-1797191798464-1ybn",
+      "userId": "u-victor",
+      "type": "message",
+      "actorId": "u-chioma",
+      "targetId": "conv-1",
+      "summary": "Chioma Okafor sent a message.",
+      "read": false,
+      "createdAt": "2026-12-13T19:56:38.464Z"
+    },
+    {
+      "id": "notif-1",
+      "userId": "u-chioma",
+      "type": "reaction",
+      "actorId": "u-victor",
+      "targetId": "post-1",
+      "summary": "Victor Adewale reacted to your post on Constitutional Law.",
+      "read": false,
+      "createdAt": "2026-12-13T18:26:26.025Z"
+    },
+    {
+      "id": "notif-2",
+      "userId": "u-chioma",
+      "type": "comment",
+      "actorId": "u-emmanuel",
+      "targetId": "post-1",
+      "summary": "Emmanuel Okeke commented on your Constitutional Law post.",
+      "read": false,
+      "createdAt": "2026-12-13T18:32:26.025Z"
+    },
+    {
+      "id": "notif-3",
+      "userId": "u-chioma",
+      "type": "friend_request",
+      "actorId": "u-precious",
+      "targetId": "fr-pending-1",
+      "summary": "Precious Daniels (UNILAG) sent you a friend request.",
+      "read": false,
+      "createdAt": "2026-12-13T16:56:26.025Z"
+    },
+    {
+      "id": "notif-4",
+      "userId": "u-chioma",
+      "type": "message",
+      "actorId": "u-elena",
+      "targetId": "conv-2",
+      "summary": "Dr. Elena Vance sent you a direct message.",
+      "read": true,
+      "createdAt": "2026-12-13T15:56:26.025Z"
+    }
+  ],
+  "reports": [
+    {
+      "id": "rep-1",
+      "reporterId": "u-emmanuel",
+      "targetType": "post",
+      "targetId": "post-4",
+      "reason": "Off-topic / Verification Check",
+      "details": "Checking if weekend sprint poll includes HND and Polytechnic topics.",
+      "status": "open",
+      "createdAt": "2026-12-13T13:56:26.025Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud-1",
+      "actorId": "u-victor",
+      "actorName": "Victor Adewale",
+      "action": "Verified Academic Profile",
+      "target": "Dr. Elena Vance (@elenavance)",
+      "detail": "Confirmed University of Oxford faculty fellowship.",
+      "createdAt": "2026-12-10T19:56:26.025Z"
+    },
+    {
+      "id": "aud-2",
+      "actorId": "u-victor",
+      "actorName": "Victor Adewale",
+      "action": "Approved Institution",
+      "target": "Yaba College of Technology",
+      "detail": "Added accredited polytechnic to cross-institution directory.",
+      "createdAt": "2026-12-11T19:56:26.025Z"
+    }
+  ]
+}
