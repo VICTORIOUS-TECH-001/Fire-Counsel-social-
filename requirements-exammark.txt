@@ -1,0 +1,9 @@
+# CPU-first, lazily imported document extraction dependencies (tested in this workspace)
+PyMuPDF==2.2
+pymupdf4llm==2.2
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.32.0
+opencv-python-headless==4.13.0.92
+Pillow==13.0.0
+python-docx==1.2.0
+numpy==2.4.6

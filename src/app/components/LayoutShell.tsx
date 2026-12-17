@@ -513,16 +513,18 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="mt-auto pt-4 border-t border-[#272730] space-y-2">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setAccountModalOpen(true);
-                }}
-                className="w-full px-3 py-2.5 rounded-lg bg-[#1B1B22] border border-[#272730] text-sm font-medium text-zinc-200 flex items-center gap-2"
-              >
-                <Users className="w-4 h-4" />
-                <span>Switch / Register Account</span>
-              </button>
+              {import.meta.env.DEV && (
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setAccountModalOpen(true);
+                  }}
+                  className="w-full px-3 py-2.5 rounded-lg bg-[#1B1B22] border border-[#272730] text-sm font-medium text-zinc-200 flex items-center gap-2"
+                >
+                  <Users className="w-4 h-4" />
+                  <span>Switch / Register Account</span>
+                </button>
+              )}
               <a
                 href="/admin.html"
                 className="w-full px-3 py-2.5 rounded-lg border border-[#272730] text-sm font-medium text-zinc-300 flex items-center gap-2"
@@ -536,7 +538,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Account Switcher & Cross-Institution Registration Modal */}
-      {accountModalOpen && (
+      {import.meta.env.DEV && accountModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
           <div
             role="dialog"
