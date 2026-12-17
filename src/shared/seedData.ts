@@ -618,6 +618,9 @@ export function createSeedDatabase(): AppDatabase {
         createdAt: hoursAgo(8),
       },
     ],
+    examMarkingJobs: [],
+    examMarkingReports: [],
+    examDocuments: [],
 
     posts: [
       {

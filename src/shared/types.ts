@@ -1,4 +1,4 @@
-export type UserRole = 'member' | 'moderator' | 'admin';
+export type UserRole = 'member' | 'moderator' | 'examiner' | 'admin';
 export type UserStatus = 'active' | 'suspended';
 export type InstitutionType =
   | 'University'
@@ -95,6 +95,83 @@ export interface ExamQuestion {
   sourceIds: string[];
   expectedConcepts: string[];
   modelAnswer: string;
+  rubricCriteria?: { id: string; description: string; marks: number; sourceIds: string[] }[];
+}
+
+export type ExamMarkingStage =
+  | 'SUBMITTED' | 'QUEUED' | 'EXTRACTING' | 'VISUAL_CHECK'
+  | 'RETRIEVING_MATERIALS' | 'MARKING' | 'VALIDATING' | 'SAVING'
+  | 'COMPLETED' | 'NEEDS_MANUAL_REVIEW' | 'FAILED';
+
+export interface ExamMarkingJob {
+  id: string;
+  examId: string;
+  studentId: string;
+  submissionId: string;
+  idempotencyKey: string;
+  aiProcessingConsented: boolean;
+  authVerifiedAt?: string;
+  submissionHash?: string;
+  rubricFingerprint?: string;
+  documentIds?: string[];
+  stage: ExamMarkingStage;
+  completedStages: ExamMarkingStage[];
+  attempt: number;
+  createdAt: string;
+  updatedAt: string;
+  error?: string;
+  reviewReason?: string;
+}
+
+export interface ExamMarkingReport {
+  id: string;
+  jobId: string;
+  submissionId?: string;
+  examId: string;
+  studentId: string;
+  status: 'COMPLETED' | 'PROVISIONAL' | 'NEEDS_MANUAL_REVIEW';
+  generatedAt: string;
+  sourceIds: string[];
+  rubricFingerprint?: string;
+  reviewReason?: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
+  reviewNotes?: string;
+  provider?: { id: 'victorious-ai-router'; model: string };
+  visualVerification?: {
+    status: 'VERIFIED' | 'NEEDS_MANUAL_REVIEW' | 'NOT_REQUIRED';
+    pages: { page: number; status: 'VERIFIED' | 'NEEDS_MANUAL_REVIEW'; reason?: string }[];
+  };
+  answerWordCounts: Record<string, number>;
+  studyPlan: string[];
+  result?: ExamResult;
+}
+
+export interface ExamDocumentRecord {
+  id: string;
+  examId: string;
+  ownerId: string;
+  kind: 'submission' | 'rubric' | 'reference';
+  fileName: string;
+  storagePath: string;
+  mimeType: string;
+  byteSize: number;
+  extraction?: {
+    pageCount: number;
+    text: string;
+    containsOcr: boolean;
+    handwritingRecognized: false;
+    warnings?: string[];
+    pages?: { page: number; method: 'digital' | 'ocr' | 'mixed' | 'empty'; text: string; meanConfidence?: number; warnings?: string[] }[];
+  };
+  verification?: {
+    status: 'VERIFIED';
+    verifiedBy: string;
+    verifiedAt: string;
+    pageMappings: { page: number; questionId: string; sourceTextSha256: string; transcription: string }[];
+    notes?: string;
+  };
+  createdAt: string;
 }
 
 export interface ExamQuestionResult {
@@ -104,6 +181,7 @@ export interface ExamQuestionResult {
   feedback: string;
   matchedConcepts: string[];
   missingConcepts: string[];
+  criterionBreakdown?: { criterionId: string; awardedMarks: number; maxMarks: number; evidence: string; rationale: string }[];
 }
 
 export interface ExamResult {
@@ -114,6 +192,7 @@ export interface ExamResult {
   summaryFeedback: string;
   breakdown: ExamQuestionResult[];
   completedAt: string;
+  provisional?: boolean;
 }
 
 export interface ExamRecord {
@@ -133,6 +212,11 @@ export interface ExamRecord {
   questions: ExamQuestion[];
   answers: Record<string, string>;
   result?: ExamResult;
+  markingJobId?: string;
+  startedAt?: string;
+  submittedAt?: string;
+  aiProcessingConsented?: boolean;
+  aiProcessingConsentAt?: string;
   createdAt: string;
 }
 
@@ -374,6 +458,9 @@ export interface AppDatabase {
   courses: Course[];
   sources: StudySource[];
   exams: ExamRecord[];
+  examMarkingJobs: ExamMarkingJob[];
+  examMarkingReports: ExamMarkingReport[];
+  examDocuments: ExamDocumentRecord[];
   posts: Post[];
   comments: Comment[];
   follows: FollowEdge[];

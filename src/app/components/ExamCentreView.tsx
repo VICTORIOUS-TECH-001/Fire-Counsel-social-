@@ -7,19 +7,20 @@ import {
   CheckCircle2,
   Clock,
   FileText,
-  Lightbulb,
   Lock,
   Play,
   Plus,
   Scale,
   ScrollText,
-  X,
 } from 'lucide-react';
 import { useApp } from '../AppContext';
+import { ExamResultsDashboard } from './ExamResultsDashboard';
 import type {
   ExamDifficulty,
   ExamFormat,
   ExamRecord,
+  ExamMarkingJob,
+  ExamMarkingReport,
   MarkingOption,
   StudySourceType,
 } from '../../shared/types';
@@ -53,9 +54,13 @@ export function ExamCentreView() {
   const [secondsLeft, setSecondsLeft] = useState(7200);
   const [lastSavedText, setLastSavedText] = useState('Autosaved');
   const [submitting, setSubmitting] = useState(false);
-
-  // Results tab
-  const [resultTab, setResultTab] = useState<'review' | 'model' | 'improve'>('review');
+  const [markingJob, setMarkingJob] = useState<ExamMarkingJob | null>(null);
+  const [markingReport, setMarkingReport] = useState<ExamMarkingReport | null>(null);
+  const [markingError, setMarkingError] = useState('');
+  const [uploadingDocument, setUploadingDocument] = useState(false);
+  const [uploadedSubmissionName, setUploadedSubmissionName] = useState('');
+  const [uploadedRubricName, setUploadedRubricName] = useState('');
+  const [allowAiProcessing, setAllowAiProcessing] = useState(false);
 
   const courses = data?.courses ?? [];
   const allSources = data?.sources ?? [];
@@ -84,11 +89,44 @@ export function ExamCentreView() {
       if (found) {
         setActiveExam(found);
         setAnswers(found.answers ?? {});
-        setScreen(found.status === 'completed' ? 'results' : 'active');
+        setScreen(found.status === 'completed' || Boolean(found.markingJobId) ? 'results' : 'active');
       }
       setSelectedExamId(null);
     }
   }, [selectedExamId, exams, setSelectedExamId]);
+
+  useEffect(() => {
+    if (screen !== 'results' || !activeExam?.markingJobId) return;
+    let active = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const poll = async () => {
+      try {
+        const status = await apiFetch<{
+          job: ExamMarkingJob;
+          report: ExamMarkingReport | null;
+          exam: ExamRecord;
+          documents?: { kind: string; fileName: string }[];
+        }>(`/api/exams/${activeExam.id}/marking`);
+        if (!active) return;
+        setMarkingJob(status.job);
+        setMarkingReport(status.report);
+        setActiveExam(status.exam);
+        setUploadedSubmissionName(status.documents?.find((document) => document.kind === 'submission')?.fileName ?? '');
+        setUploadedRubricName(status.documents?.find((document) => document.kind === 'rubric')?.fileName ?? '');
+        setMarkingError('');
+        if (!['COMPLETED', 'NEEDS_MANUAL_REVIEW', 'FAILED'].includes(status.job.stage)) {
+          timer = setTimeout(poll, 1100);
+        }
+      } catch {
+        if (active) setMarkingError('We could not refresh the examiner status. Your submission is saved; reopen this examination to check again.');
+      }
+    };
+    void poll();
+    return () => {
+      active = false;
+      if (timer) clearTimeout(timer);
+    };
+  }, [screen, activeExam?.id, activeExam?.markingJobId, apiFetch]);
 
   // Countdown timer during active exam
   useEffect(() => {
@@ -121,11 +159,19 @@ export function ExamCentreView() {
   };
 
   const startExistingExam = (exam: ExamRecord) => {
+    if (activeExam?.id !== exam.id) {
+      setMarkingJob(null);
+      setMarkingReport(null);
+      setMarkingError('');
+      setUploadedSubmissionName('');
+      setUploadedRubricName('');
+    }
     setActiveExam(exam);
+    setAllowAiProcessing(false);
     setAnswers(exam.answers ?? {});
     setCurrentQIdx(0);
     setSecondsLeft(exam.durationMinutes * 60);
-    setScreen(exam.status === 'completed' ? 'results' : 'active');
+    setScreen(exam.status === 'completed' || Boolean(exam.markingJobId) ? 'results' : 'active');
   };
 
   const handleGenerateExam = async () => {
@@ -149,6 +195,12 @@ export function ExamCentreView() {
         }),
       });
       setActiveExam(res.exam);
+      setAllowAiProcessing(false);
+      setMarkingJob(null);
+      setMarkingReport(null);
+      setMarkingError('');
+      setUploadedSubmissionName('');
+      setUploadedRubricName('');
       setAnswers({});
       setCurrentQIdx(0);
       setSecondsLeft(res.exam.durationMinutes * 60);
@@ -162,15 +214,56 @@ export function ExamCentreView() {
     if (!activeExam) return;
     setSubmitting(true);
     try {
-      const res = await apiFetch<{ exam: ExamRecord }>(`/api/exams/${activeExam.id}/submit`, {
+      const res = await apiFetch<{ exam: ExamRecord; job: ExamMarkingJob; report: ExamMarkingReport | null }>(`/api/exams/${activeExam.id}/submit`, {
         method: 'POST',
-        body: JSON.stringify({ answers }),
+        body: JSON.stringify({ answers, allowAiProcessing }),
       });
       setActiveExam(res.exam);
+      setMarkingJob(res.job);
+      setMarkingReport(res.report);
+      setMarkingError('');
       setScreen('results');
-      pushToast('Examination marked and saved to your results.', 'success');
+      pushToast('Submission saved. Examiner processing has started.', 'success');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleExamDocumentUpload = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+    kind: 'submission' | 'rubric',
+  ) => {
+    const file = event.target.files?.[0];
+    if (!file || !activeExam) return;
+    if (file.size > 15 * 1024 * 1024) {
+      pushToast('Choose a file no larger than 15 MB.', 'error');
+      event.target.value = '';
+      return;
+    }
+    setUploadingDocument(true);
+    try {
+      const data = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read selected file.'));
+        reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '');
+        reader.readAsDataURL(file);
+      });
+      await apiFetch(`/api/exams/${activeExam.id}/documents`, {
+        method: 'POST',
+        body: JSON.stringify({ fileName: file.name, mimeType: file.type, data, kind }),
+      });
+      if (kind === 'submission') {
+        setUploadedSubmissionName(file.name);
+        pushToast('Answer script saved. Printed text is extracted; handwriting or uncertain pages require examiner review.', 'success');
+      } else {
+        setUploadedRubricName(file.name);
+        pushToast('Marking scheme extracted and stored. It still requires examiner mapping to question-level criteria.', 'success');
+      }
+    } catch (error) {
+      pushToast(error instanceof Error ? error.message : 'Document could not be processed.', 'error');
+    } finally {
+      event.target.value = '';
+      setUploadingDocument(false);
     }
   };
 
@@ -187,7 +280,7 @@ export function ExamCentreView() {
 
   const upcomingCount = exams.filter((e) => e.status === 'upcoming').length;
   const inProgressCount = exams.filter((e) => e.status === 'in_progress').length;
-  const completedExams = exams.filter((e) => e.status === 'completed');
+  const completedExams = exams.filter((e) => e.status === 'completed' && Boolean(e.result));
 
   // --- HUB SCREEN ---
   if (screen === 'hub') {
@@ -263,16 +356,22 @@ export function ExamCentreView() {
                       <span aria-hidden="true">·</span>
                       <span
                         className={
-                          ex.status === 'completed'
+                          ex.result
                             ? 'text-emerald-400 font-medium'
-                            : 'text-amber-400 font-medium'
+                            : ex.markingJobId || ex.status === 'in_progress'
+                              ? 'text-amber-400 font-medium'
+                              : 'text-zinc-400 font-medium'
                         }
                       >
-                        {ex.status === 'completed'
-                          ? `Scored ${ex.result?.percentage ?? 0}%`
-                          : ex.status === 'in_progress'
-                            ? 'In progress'
-                            : 'Scheduled'}
+                        {ex.result
+                          ? `Scored ${ex.result.percentage}%`
+                          : ex.markingJobId
+                            ? 'Examiner review'
+                            : ex.status === 'in_progress'
+                              ? 'In progress'
+                              : ex.status === 'completed'
+                                ? 'Submitted'
+                                : 'Scheduled'}
                       </span>
                     </div>
                   </div>
@@ -281,11 +380,13 @@ export function ExamCentreView() {
                   onClick={() => startExistingExam(ex)}
                   className="self-start sm:self-auto px-4 py-2 rounded-lg border border-[#272730] bg-[#1B1B22] hover:border-[var(--fc-accent)] text-xs font-semibold text-white whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  {ex.status === 'completed'
+                  {ex.result
                     ? 'View Results'
-                    : ex.status === 'in_progress'
-                      ? 'Resume Exam'
-                      : 'Start Exam'}
+                    : ex.markingJobId || ex.status === 'completed'
+                      ? 'View Status'
+                      : ex.status === 'in_progress'
+                        ? 'Resume Exam'
+                        : 'Start Exam'}
                 </button>
               </div>
             ))}
@@ -548,6 +649,7 @@ export function ExamCentreView() {
               ))}
             </div>
           </div>
+          <p className="text-xs leading-5 text-zinc-500">Automated marks require an examiner-approved, question-specific rubric and a verified server-side AI provider. AI output is provisional only; otherwise the submission is routed for manual review.</p>
 
           <button
             onClick={handleGenerateExam}
@@ -683,10 +785,41 @@ export function ExamCentreView() {
           </div>
         </div>
 
+        <div className="rounded-2xl border border-[#272730] bg-[#141418] p-4 space-y-2">
+          <div className="text-sm font-semibold text-zinc-200">Optional answer script</div>
+          <p className="text-xs leading-5 text-zinc-500">Attach a PDF or photo to retain the original for examiner review. Printed-text extraction runs locally; handwriting is not recognized. The current Fire Counsel AI router accepts text-only messages, so uploaded page images are never sent to it and answer scripts require manual review.</p>
+          {uploadedSubmissionName && <p className="text-xs text-emerald-300">Saved: {uploadedSubmissionName}</p>}
+          <label className="inline-flex cursor-pointer items-center rounded-lg border border-[#383842] px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-[#1d1d24]">
+            {uploadingDocument ? 'Saving script…' : uploadedSubmissionName ? 'Script attached' : 'Attach answer script'}
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={(event) => void handleExamDocumentUpload(event, 'submission')} disabled={uploadingDocument || Boolean(uploadedSubmissionName)} className="sr-only" />
+          </label>
+        </div>
+
+        {(markingOption === 'Upload my marking scheme' || markingOption === 'Combined') && <div className="rounded-2xl border border-[#272730] bg-[#141418] p-4 space-y-2">
+          <div className="text-sm font-semibold text-zinc-200">Examiner marking scheme</div>
+          <p className="text-xs leading-5 text-zinc-500">Attach the exact approved scheme before submitting. Uploading preserves and extracts it; a qualified examiner still has to map and verify question criteria.</p>
+          {uploadedRubricName && <p className="text-xs text-emerald-300">Saved: {uploadedRubricName}</p>}
+          <label className="inline-flex cursor-pointer items-center rounded-lg border border-[#383842] px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-[#1d1d24]">
+            {uploadingDocument ? 'Extracting scheme…' : uploadedRubricName ? 'Scheme attached' : 'Attach marking scheme'}
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png,.docx" onChange={(event) => void handleExamDocumentUpload(event, 'rubric')} disabled={uploadingDocument || Boolean(uploadedRubricName)} className="sr-only" />
+          </label>
+        </div>}
+
+        <label htmlFor="exam-ai-processing-consent" className="flex items-start gap-3 rounded-xl border border-[#272730] bg-[#141418] p-4 text-xs leading-5 text-zinc-400 cursor-pointer">
+          <input
+            id="exam-ai-processing-consent"
+            type="checkbox"
+            checked={allowAiProcessing}
+            onChange={(event) => setAllowAiProcessing(event.target.checked)}
+            className="mt-1 h-4 w-4 shrink-0 accent-orange-500"
+          />
+          <span>I allow my typed answers, question text, approved criteria, and linked source excerpts to be processed by Fire Counsel’s AI router and the provider it selects (including automatic failover) for a provisional marking draft, if enabled. The current router is text-only: attached page images are not sent to AI and uploaded scripts require manual review. Leave unchecked to submit without AI processing. No AI draft is a final grade.</span>
+        </label>
+
         <button
           onClick={handleSubmitExam}
-          disabled={submitting}
-          className="w-full py-3.5 rounded-xl bg-[#191920] hover:bg-[#22222B] border border-[#2F2F3B] text-sm font-semibold text-white inline-flex items-center justify-center gap-2 cursor-pointer"
+          disabled={submitting || uploadingDocument}
+          className="w-full py-3.5 rounded-xl bg-[#191920] hover:bg-[#22222B] border border-[#2F2F3B] text-sm font-semibold text-white inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
         >
           <Lock className="w-4 h-4" style={{ color: 'var(--fc-accent)' }} />
           <span>{submitting ? 'Marking submission...' : t('exam.submitBtn')}</span>
@@ -695,176 +828,126 @@ export function ExamCentreView() {
     );
   }
 
-  // --- RESULTS & MARKING ---
-  if (screen === 'results' && activeExam?.result) {
-    const res = activeExam.result;
-    const radius = 44;
-    const circumference = 2 * Math.PI * radius;
-    const strokeOffset = circumference - (res.percentage / 100) * circumference;
-
+  // --- PERSISTED MARKING JOB / MANUAL REVIEW ---
+  if (screen === 'results' && activeExam && !activeExam.result) {
+    const stages: ExamMarkingJob['stage'][] = ['SUBMITTED', 'QUEUED', 'EXTRACTING', 'VISUAL_CHECK', 'RETRIEVING_MATERIALS', 'MARKING', 'VALIDATING', 'SAVING', 'COMPLETED'];
+    const terminal = markingJob && ['NEEDS_MANUAL_REVIEW', 'FAILED'].includes(markingJob.stage);
     return (
       <div className="max-w-3xl mx-auto space-y-6">
         <div className="flex items-center gap-3">
-          <button
-            onClick={() => setScreen('hub')}
-            aria-label="Back to Exam Hub"
-            className="p-2 rounded-lg border border-[#272730] text-zinc-300 hover:text-white cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </button>
+          <button onClick={() => setScreen('hub')} aria-label="Back to Exam Hub" className="p-2 rounded-lg border border-[#272730] text-zinc-300 hover:text-white cursor-pointer"><ArrowLeft className="w-4 h-4" /></button>
+          <div><h1 className="font-display text-xl font-bold text-white">Results Centre</h1><div className="text-xs text-zinc-400">{activeExam.title}</div></div>
+        </div>
+        <section className="rounded-2xl border border-[#30303b] bg-[#141418] p-5 sm:p-7 space-y-5" aria-live="polite">
           <div>
-            <h1 className="font-display text-xl font-bold text-white">{t('exam.resultsTitle')}</h1>
-            <div className="text-xs text-zinc-400">{activeExam.title}</div>
-          </div>
-        </div>
-
-        {/* Circular Score Ring Summary */}
-        <div className="p-6 rounded-2xl bg-[#141418] border border-[#272730] flex flex-col sm:flex-row items-center gap-6">
-          <div className="relative w-28 h-28 shrink-0 flex items-center justify-center">
-            <svg className="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r={radius} stroke="#272730" strokeWidth="9" fill="none" />
-              <circle
-                cx="50"
-                cy="50"
-                r={radius}
-                stroke="var(--fc-accent)"
-                strokeWidth="9"
-                strokeLinecap="round"
-                fill="none"
-                strokeDasharray={circumference}
-                strokeDashoffset={strokeOffset}
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-display text-2xl font-bold text-white tabular-nums">
-                {res.totalScore}
-              </span>
-              <span className="text-[11px] text-zinc-400 tabular-nums">/ {res.maxScore}</span>
-            </div>
-          </div>
-
-          <div className="text-center sm:text-left">
-            <div className="font-display text-2xl font-bold" style={{ color: 'var(--fc-accent)' }}>
-              {res.percentage >= 75 ? 'Outstanding!' : res.percentage >= 60 ? 'Good Work!' : 'Keep Refining'}
-            </div>
-            <div className="text-sm text-zinc-300 mt-1">
-              Performance:{' '}
-              <span className="font-semibold" style={{ color: 'var(--fc-accent)' }}>
-                {res.band}
-              </span>
-            </div>
-            <p className="text-xs text-zinc-400 mt-2">{res.summaryFeedback}</p>
-          </div>
-        </div>
-
-        {/* Question Breakdown */}
-        <div className="rounded-2xl bg-[#141418] border border-[#272730] p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-sm font-semibold text-white">
-              {t('exam.breakdownHeading')}
+            <div className="text-xs uppercase tracking-[0.16em] text-zinc-500">ExamMark · Processing status</div>
+            <h2 className="mt-2 text-lg font-semibold text-white">
+              {markingJob?.stage === 'NEEDS_MANUAL_REVIEW' ? 'Examiner review required' : markingJob?.stage === 'FAILED' ? 'Processing stopped' : 'Preparing your examination report'}
             </h2>
-            <button
-              onClick={() => setRoute('library')}
-              className="text-xs font-medium hover:underline cursor-pointer"
-              style={{ color: 'var(--fc-accent)' }}
-            >
-              View sources
-            </button>
+            <p className="mt-2 text-sm leading-6 text-zinc-400">
+              {markingJob?.reviewReason || markingJob?.error || 'Your submission is safely saved. The marking pipeline is progressing through document extraction, source retrieval, and validation.'}
+            </p>
           </div>
-
-          <div className="divide-y divide-[#272730]">
-            {res.breakdown.map((b, idx) => (
-              <div key={b.questionId} className="py-3 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-2.5 text-sm text-zinc-200">
-                  <CheckCircle2
-                    className={`w-4 h-4 ${
-                      b.awardedMarks / b.maxMarks >= 0.65 ? 'text-emerald-500' : 'text-amber-500'
-                    }`}
-                  />
-                  <span>Question {idx + 1}</span>
-                </div>
-                <span className="font-mono-num text-sm font-semibold text-white">
-                  {b.awardedMarks} / {b.maxMarks}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Feedback Callout */}
-        <div className="rounded-2xl bg-[#141418] border border-[#272730] p-5 flex items-start gap-3">
-          <Lightbulb className="w-5 h-5 shrink-0 mt-0.5" style={{ color: 'var(--fc-accent)' }} />
-          <div className="flex-1">
-            <div className="font-display text-sm font-semibold text-white">
-              {t('exam.feedbackHeading')}
-            </div>
-            <p className="text-xs text-zinc-400 mt-1 leading-relaxed">{res.summaryFeedback}</p>
-          </div>
-          <button
-            onClick={() => setScreen('hub')}
-            aria-label="Close results"
-            className="text-zinc-500 hover:text-zinc-200"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* Answer Review / Model Answer / Improve Next Time Tabs */}
-        <div className="rounded-2xl bg-[#141418] border border-[#272730] overflow-hidden">
-          <div className="flex border-b border-[#272730]">
-            {(
-              [
-                { id: 'review', label: 'Answer review' },
-                { id: 'model', label: 'Model answer' },
-                { id: 'improve', label: 'Improve next time' },
-              ] as const
-            ).map((tb) => (
-              <button
-                key={tb.id}
-                onClick={() => setResultTab(tb.id)}
-                className={`flex-1 py-3 text-xs font-semibold border-b-2 transition-colors cursor-pointer ${
-                  resultTab === tb.id
-                    ? 'text-white border-[var(--fc-accent)]'
-                    : 'text-zinc-400 border-transparent hover:text-zinc-200'
-                }`}
-              >
-                {tb.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="p-5 space-y-4">
-            {activeExam.questions.map((q, idx) => {
-              const b = res.breakdown[idx];
-              return (
-                <div key={q.id} className="pb-4 border-b border-[#272730] last:border-none last:pb-0 space-y-1.5">
-                  <div className="text-xs font-semibold text-zinc-300">
-                    Question {idx + 1} · {b?.awardedMarks ?? 0}/{q.marks} marks
-                  </div>
-                  {resultTab === 'review' && (
-                    <p className="text-sm text-zinc-400 whitespace-pre-wrap">
-                      {activeExam.answers[q.id]?.trim() || 'No response submitted.'}
-                    </p>
-                  )}
-                  {resultTab === 'model' && (
-                    <p className="text-sm text-zinc-300 leading-relaxed">{q.modelAnswer}</p>
-                  )}
-                  {resultTab === 'improve' && (
-                    <div className="text-sm text-zinc-300 space-y-1">
-                      <p>{b?.feedback}</p>
-                      {b && b.missingConcepts.length > 0 && (
-                        <p className="text-xs text-amber-400">
-                          Key authorities/concepts to cite: {b.missingConcepts.join(', ')}
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
+          {markingJob && !terminal && <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {stages.filter((stage) => !['SUBMITTED', 'COMPLETED'].includes(stage)).map((stage) => {
+              const done = markingJob.completedStages.includes(stage);
+              const current = markingJob.stage === stage;
+              return <li key={stage} className={`rounded-lg border px-3 py-2 text-xs ${current ? 'border-orange-400/70 bg-orange-400/10 text-orange-200' : done ? 'border-emerald-800/70 text-emerald-300' : 'border-[#2a2a34] text-zinc-500'}`}>
+                {stage.replaceAll('_', ' ')}{current ? ' · in progress' : done ? ' · complete' : ' · not reached'}
+              </li>;
             })}
+          </ol>}
+          {!markingJob && <p className="text-sm text-zinc-400">Finding the saved marking job…</p>}
+          {markingError && <p role="status" className="rounded-lg border border-amber-800/60 bg-amber-950/20 p-3 text-sm text-amber-200">{markingError}</p>}
+          {markingJob?.stage === 'NEEDS_MANUAL_REVIEW' && <div className="rounded-xl border border-orange-900/60 bg-orange-950/20 p-4 space-y-2">
+            <div className="text-sm font-semibold text-orange-100">
+              {markingReport?.status === 'PROVISIONAL' ? 'AI draft only · examiner confirmation required' : 'No score has been published'}
+            </div>
+            <p className="text-sm text-orange-100/75">
+              {markingReport?.status === 'PROVISIONAL'
+                ? 'A provisional criterion-based draft is shown below. It is not an official or final result and must be checked by a qualified examiner.'
+                : 'Your submission remains saved. Study sources or model answers are not substituted for a question-specific approved marking scheme, and uncertain marks are not presented as final.'}
+            </p>
+          </div>}
+          {markingReport?.status === 'PROVISIONAL' && markingReport.result && <section className="rounded-2xl border border-amber-800/60 bg-[#141418] p-5 sm:p-6 space-y-4" aria-label="Provisional AI marking draft">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+              <div>
+                <div className="text-xs uppercase tracking-[0.14em] text-amber-300">Provisional · not an official grade</div>
+                <h3 className="mt-1 font-display text-lg font-semibold text-white">AI marking draft</h3>
+                <p className="mt-1 text-xs text-zinc-400">Checked against the stored question criteria. Examiner approval is still required.</p>
+              </div>
+              <div className="text-left sm:text-right">
+                <div className="font-display text-2xl font-bold text-amber-200 tabular-nums">{markingReport.result.totalScore} / {markingReport.result.maxScore}</div>
+                <div className="text-xs text-zinc-400">{markingReport.result.percentage}% provisional</div>
+              </div>
+            </div>
+            <div className="space-y-3">
+              {markingReport.result.breakdown.map((question, index) => (
+                <article key={question.questionId} className="rounded-xl border border-[#2b2b34] p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <h4 className="font-medium text-zinc-100">Question {index + 1}</h4>
+                    <span className="font-mono-num text-zinc-200">{question.awardedMarks} / {question.maxMarks}</span>
+                  </div>
+                  <p className="text-sm leading-5 text-zinc-300">{question.feedback}</p>
+                  {question.criterionBreakdown?.length ? <ul className="space-y-2 border-t border-[#2b2b34] pt-2">
+                    {question.criterionBreakdown.map((criterion) => <li key={criterion.criterionId} className="text-xs leading-5 text-zinc-400">
+                      <span className="text-zinc-200">{criterion.awardedMarks}/{criterion.maxMarks}</span> · {criterion.rationale}
+                      {criterion.evidence && <blockquote className="mt-1 border-l-2 border-orange-500/50 pl-2 text-zinc-500">“{criterion.evidence}”</blockquote>}
+                    </li>)}
+                  </ul> : null}
+                  {question.missingConcepts.length > 0 && <p className="text-xs text-amber-200">Review: {question.missingConcepts.join('; ')}</p>}
+                </article>
+              ))}
+            </div>
+            {markingReport.provider && <div className="text-[11px] text-zinc-500">Draft provider: {markingReport.provider.id} · {markingReport.provider.model}</div>}
+          </section>}
+          {markingJob?.stage === 'FAILED' && <div className="flex flex-col sm:flex-row gap-2">
+            <button onClick={async () => {
+              try {
+                const retried = await apiFetch<{ exam: ExamRecord; job: ExamMarkingJob }>(`/api/exams/${activeExam.id}/marking/retry`, { method: 'POST' });
+                setActiveExam(retried.exam); setMarkingJob(retried.job); setMarkingError('');
+              } catch (error) { pushToast(error instanceof Error ? error.message : 'Retry could not start.', 'error'); }
+            }} className="rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: 'var(--fc-accent)' }}>Retry processing</button>
+            <button onClick={async () => {
+              try {
+                const review = await apiFetch<{ exam: ExamRecord; job: ExamMarkingJob; report: ExamMarkingReport }>(`/api/exams/${activeExam.id}/marking/manual-review`, { method: 'POST' });
+                setActiveExam(review.exam); setMarkingJob(review.job); setMarkingReport(review.report); setMarkingError('');
+              } catch (error) { pushToast(error instanceof Error ? error.message : 'Manual review could not be requested.', 'error'); }
+            }} className="rounded-lg border border-[#383842] px-4 py-2 text-sm font-semibold text-zinc-200 hover:bg-[#1d1d24]">Request manual review</button>
+          </div>}
+          <div className="border-t border-[#292932] pt-4 space-y-3">
+            <div className="text-sm font-medium text-zinc-200">Attach an examiner marking scheme</div>
+            <p className="text-xs leading-5 text-zinc-500">PDF, JPG, PNG, or DOCX · up to 15 MB. This is retained for examiner review; upload alone does not create a rubric mapping or rerun marking.</p>
+            {uploadedRubricName && <p className="text-xs text-emerald-300">Saved: {uploadedRubricName}</p>}
+            <label className="inline-flex cursor-pointer items-center rounded-lg border border-[#383842] px-4 py-2 text-sm text-zinc-200 hover:bg-[#1d1d24]">
+              {uploadingDocument ? 'Extracting document…' : 'Choose marking scheme'}
+              <input type="file" accept=".pdf,.jpg,.jpeg,.png,.docx" onChange={(event) => void handleExamDocumentUpload(event, 'rubric')} disabled={uploadingDocument} className="sr-only" />
+            </label>
           </div>
-        </div>
+        </section>
       </div>
+    );
+  }
+
+  // --- FINAL RESULTS DASHBOARD ---
+  if (screen === 'results' && activeExam?.result) {
+    const resultOwnerName = data?.users.find((user) => user.id === activeExam.userId)?.displayName;
+    return (
+      <ExamResultsDashboard
+        exam={activeExam}
+        result={activeExam.result}
+        markingReport={markingReport}
+        history={exams}
+        userName={resultOwnerName}
+        onBack={() => setScreen('hub')}
+        onTakePractice={() => {
+          setCourseId(activeExam.courseId);
+          setSelectedSourceIds(activeExam.sourceIds);
+          setExamTitle(`${activeExam.courseName} — Targeted Practice`);
+          setScreen('builder-settings');
+        }}
+        onBrowseMaterials={() => setRoute('library')}
+      />
     );
   }
 
