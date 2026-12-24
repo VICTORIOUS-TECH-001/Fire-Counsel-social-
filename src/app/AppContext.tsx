@@ -1,4 +1,7 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { onIdTokenChanged } from '@firebase/auth';
+import { applyApiRequestIdentity } from './apiRequestAuth';
+import { firebaseAuth, getGoogleIdToken } from './firebaseClient';
 import { buildDefaultTexts } from '../shared/defaultTexts';
 import type {
   BlockEdge,
@@ -134,6 +137,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<BootstrapPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [authStateReady, setAuthStateReady] = useState(!import.meta.env.PROD);
+  const [authStateVersion, setAuthStateVersion] = useState(0);
+  const previousFirebaseUid = useRef<string | null | undefined>(undefined);
+  const refreshGeneration = useRef(0);
 
   const [route, setRoute] = useState<ActiveRoute>('workspace');
   const [viewedProfileId, setViewedProfileId] = useState<string | null>(null);
@@ -155,23 +162,92 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const refresh = useCallback(async () => {
+    const requestGeneration = ++refreshGeneration.current;
+    let requestUid: string | null = null;
     try {
-      const res = await fetch(`/api/bootstrap?userId=${encodeURIComponent(activeUserId)}`);
-      if (!res.ok) throw new Error('Failed to load workspace data');
-      const payload = (await res.json()) as BootstrapPayload;
+      if (import.meta.env.PROD && firebaseAuth) await firebaseAuth.authStateReady();
+      requestUid = import.meta.env.PROD ? firebaseAuth?.currentUser?.uid ?? null : null;
+      const url = import.meta.env.PROD
+        ? '/api/bootstrap'
+        : `/api/bootstrap?userId=${encodeURIComponent(activeUserId)}`;
+      const headers = await applyApiRequestIdentity({
+        requestUrl: url,
+        origin: window.location.origin,
+        headers: new Headers(),
+        isProduction: import.meta.env.PROD,
+        activeUserId,
+        getIdToken: getGoogleIdToken,
+      });
+      if (requestGeneration !== refreshGeneration.current
+        || (import.meta.env.PROD && firebaseAuth?.currentUser?.uid !== requestUid)) return;
+
+      const res = await fetch(url, { headers, cache: 'no-store' });
+      const body = await res.json().catch(() => ({}));
+      if (requestGeneration !== refreshGeneration.current
+        || (import.meta.env.PROD && firebaseAuth?.currentUser?.uid !== requestUid)) return;
+      if (!res.ok) {
+        const message = (body as { error?: string })?.error;
+        throw new Error(message || 'Failed to load workspace data');
+      }
+      const payload = body as BootstrapPayload;
       setData(payload);
       applyThemeTokens(payload.siteConfig);
       setError(null);
     } catch (err) {
+      if (requestGeneration !== refreshGeneration.current
+        || (import.meta.env.PROD && firebaseAuth?.currentUser?.uid !== requestUid)) return;
+      setData(null);
       setError(err instanceof Error ? err.message : 'Unable to connect');
     } finally {
-      setLoading(false);
+      if (requestGeneration === refreshGeneration.current
+        && (!import.meta.env.PROD || firebaseAuth?.currentUser?.uid === requestUid)) {
+        setLoading(false);
+      }
     }
   }, [activeUserId]);
 
+  // Observe the existing Fire Counsel Firebase session. No ExamMark sign-in
+  // screen is created; a token refresh or account change reloads the user's
+  // own bootstrap data and exam history.
   useEffect(() => {
-    refresh();
-  }, [refresh]);
+    if (!import.meta.env.PROD) return;
+    if (!firebaseAuth) {
+      setAuthStateReady(true);
+      return;
+    }
+
+    let mounted = true;
+    const unsubscribe = onIdTokenChanged(firebaseAuth, (user) => {
+      if (!mounted) return;
+      const nextUid = user?.uid ?? null;
+      if (previousFirebaseUid.current !== nextUid) {
+        previousFirebaseUid.current = nextUid;
+        refreshGeneration.current += 1;
+        setData(null);
+        setError(null);
+        setLoading(true);
+      }
+      setAuthStateReady(true);
+      setAuthStateVersion((version) => version + 1);
+    }, () => {
+      if (!mounted) return;
+      refreshGeneration.current += 1;
+      setData(null);
+      setError('The existing Fire Counsel Google session could not be checked. Please retry.');
+      setAuthStateReady(true);
+      setLoading(false);
+    });
+
+    return () => {
+      mounted = false;
+      unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (import.meta.env.PROD && !authStateReady) return;
+    void refresh();
+  }, [refresh, authStateReady, authStateVersion]);
 
   // Live SSE + BroadcastChannel listener so edits made in /admin.html appear instantly
   useEffect(() => {
@@ -205,8 +281,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     async <T = unknown,>(url: string, options: RequestInit = {}): Promise<T> => {
       const headers = new Headers(options.headers || {});
       headers.set('Content-Type', 'application/json');
-      headers.set('x-user-id', activeUserId);
-      const res = await fetch(url, { ...options, headers });
+      const identityHeaders = await applyApiRequestIdentity({
+        requestUrl: url,
+        origin: window.location.origin,
+        headers,
+        isProduction: import.meta.env.PROD,
+        activeUserId,
+        getIdToken: getGoogleIdToken,
+      });
+
+      const res = await fetch(url, { ...options, headers: identityHeaders });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
         const msg = (body as { error?: string })?.error || 'Request failed';
@@ -220,6 +304,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   const switchUser = useCallback((userId: string) => {
+    if (import.meta.env.PROD) return;
     localStorage.setItem('fc_active_user', userId);
     setActiveUserId(userId);
     setViewedProfileId(null);

@@ -1,7 +1,11 @@
 node_modules/
+__pycache__/
+*.py[cod]
 build/
 dist/
 coverage/
+.data/fire-counsel-db.json
+.data/exam-documents/
 .DS_Store
 *.log
 .env*

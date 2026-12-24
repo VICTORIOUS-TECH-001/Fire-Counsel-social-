@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: fire-counsel
+    runtime: node
+    buildCommand: python3 -m pip install -r requirements-exammark.txt && npm install --legacy-peer-deps && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: fire-counsel-data
+      mountPath: /opt/render/project/src/.data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PYTHON_BIN
+        value: python3
+      - key: FIREBASE_PROJECT_ID
+        value: fire-counsel
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: AI_BASE_URL
+        value: https://new-engine.victorioustechaistudio.workers.dev/v1
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_DEFAULT_MODEL
+        value: auto
+      - key: EXAM_MARKING_ENABLED
+        value: "false"
+      - key: EXAM_MARKING_CONCURRENCY
+        value: "1"
+      - key: EXAMMARK_OCR_THREADS
+        value: "1"
